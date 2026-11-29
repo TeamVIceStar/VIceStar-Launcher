@@ -6,7 +6,11 @@
 <div align="center">
 
 ![ViceStar Launcher preview]
-https://github.com/user-attachments/assets/e8a7b038-9cb5-4028-8c7a-1e9f1ff07fd2
+
+
+https://github.com/user-attachments/assets/28d3d646-7ba7-4d70-b853-6e35c4b9036e
+
+
 
 # ViceStar Launcher
 
