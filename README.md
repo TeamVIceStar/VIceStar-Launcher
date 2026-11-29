@@ -1,6 +1,6 @@
 # ViceStar Launcher
 
-![ViceStar Launcher preview](https://github.com/rohanharikr/RockstarGamesLauncher/assets/12775813/70d57f4a-8853-48ce-a6dc-18a634379174)
+![ViceStar Launcher preview](https://github.com/TeamVIceStar/VIceStar-Launcher/assets/fd3f9ecd-2eb9-4f8c-83ca-b5866817120f)
 
 **A Windows game launcher and companion overlay for supported Rockstar titles.** ViceStar brings game discovery, per-title launch flows, an in-game Social Club-inspired overlay, performance monitoring, and Discord Rich Presence into one desktop app.
 
