@@ -5,7 +5,8 @@
 
 <div align="center">
 
-![ViceStar Launcher preview](https://github.com/user-attachments/assets/e8a7b038-9cb5-4028-8c7a-1e9f1ff07fd2)
+![ViceStar Launcher preview]
+https://github.com/user-attachments/assets/e8a7b038-9cb5-4028-8c7a-1e9f1ff07fd2
 
 # ViceStar Launcher
 
@@ -251,6 +252,6 @@ For questions or issue reports, use [GitHub Issues](../../issues). Do not post c
 
 <div align="center">
 
-*ViceStar — the true way to experience GTA VI on PC.*
+*VIceStar — the true way to experience VI on PC.*
 
 </div>
