@@ -5,7 +5,7 @@
 
 <div align="center">
 
-![ViceStar Launcher preview](https://github.com/rohanharikr/RockstarGamesLauncher/assets/12775813/70d57f4a-8853-48ce-a6dc-18a634379174)
+![ViceStar Launcher preview](https://github.com/user-attachments/assets/e8a7b038-9cb5-4028-8c7a-1e9f1ff07fd2)
 
 # ViceStar Launcher
 
