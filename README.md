@@ -180,7 +180,7 @@ ViceStar is in active development. Features currently being built or planned:
 ### Settings View
 ![Settings view](./README/SettingsView.png)
 
-[Watch the launcher demo](./README/Demo.mov)
+[Watch the launcher demo](./README/Demo.mp4)
 
 ---
 
