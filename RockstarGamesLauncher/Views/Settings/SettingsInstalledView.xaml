@@ -1,0 +1,191 @@
+<Page
+    x:Class="RockstarGamesLauncher.Views.Settings.SettingsInstalledView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Border>
+        <Grid>
+            <Grid.Resources>
+                <Style x:Key="InstalledScrollBar" TargetType="ScrollBar">
+                    <Setter Property="Width" Value="8" />
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ScrollBar">
+                                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border
+                                                        x:Name="ThumbFill"
+                                                        Margin="2,0"
+                                                        Background="White"
+                                                        CornerRadius="4" />
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="ThumbFill" Property="Background" Value="{StaticResource RockstarYellow}" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsDragging" Value="True">
+                                                            <Setter TargetName="ThumbFill" Property="Background" Value="{StaticResource RockstarYellow}" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                </Track>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="135" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border
+                Grid.Row="1"
+                Width="750"
+                Margin="0,-22,0,0"
+                Padding="50,0,10,0"
+                HorizontalAlignment="Left">
+                <ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer.Resources>
+                        <Style BasedOn="{StaticResource InstalledScrollBar}" TargetType="ScrollBar" />
+                    </ScrollViewer.Resources>
+                    <StackPanel Margin="0,0,50,0">
+                    <Border Padding="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock FontSize="16" Text="Scan PC for supported installs" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    FontSize="14"
+                                    Opacity="0.65"
+                                    Text="Scan your computer for supported games and add detected installs to your library."
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Name="ScanStatus"
+                                    Margin="0,8,0,0"
+                                    FontSize="12"
+                                    Foreground="{StaticResource RockstarYellow}"
+                                    Visibility="Collapsed" />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="1"
+                                HorizontalAlignment="Right"
+                                Click="ScanNow_Click"
+                                Style="{StaticResource RoundedFillButton}">
+                                SCAN NOW
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <Border Height="0.25" Margin="0,0,0,18" Background="White" />
+                    <TextBlock
+                        Margin="0,0,0,12"
+                        FontSize="14"
+                        Opacity="0.65"
+                        Text="Select each game’s install folder. The launcher will use it when detected games are opened." />
+                    <ItemsControl ItemsSource="{Binding Games}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <Border Padding="0,17,0,17">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,14,0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="16" Text="{Binding Name}" />
+                                                <Grid Margin="0,5,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        Grid.Column="0"
+                                                        Margin="0,0,4,0"
+                                                        FontSize="12"
+                                                        Opacity="0.62"
+                                                        Text="{Binding InstallFolderDisplay}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <Button
+                                                        Grid.Column="1"
+                                                        Width="20"
+                                                        Height="20"
+                                                        Padding="0"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalContentAlignment="Center"
+                                                        VerticalContentAlignment="Center"
+                                                        AutomationProperties.Name="Clear custom install folder and use automatic detection"
+                                                        Command="{Binding DataContext.ClearInstallFolderCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                        CommandParameter="{Binding}"
+                                                        FontSize="16"
+                                                        FontWeight="Normal"
+                                                        Background="Transparent"
+                                                        BorderBrush="Transparent"
+                                                        BorderThickness="0">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Setter Property="Cursor" Value="Hand" />
+                                                                <Setter Property="Template">
+                                                                    <Setter.Value>
+                                                                        <ControlTemplate TargetType="Button">
+                                                                            <Border Background="Transparent" CornerRadius="2">
+                                                                                <TextBlock x:Name="ClearGlyph" Text="×" FontSize="16" Foreground="#8A8A8A" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                            </Border>
+                                                                            <ControlTemplate.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter TargetName="ClearGlyph" Property="Foreground" Value="{StaticResource RockstarYellow}" />
+                                                                                </Trigger>
+                                                                                <Trigger Property="IsPressed" Value="True">
+                                                                                    <Setter TargetName="ClearGlyph" Property="Foreground" Value="{StaticResource RockstarYellow}" />
+                                                                                </Trigger>
+                                                                            </ControlTemplate.Triggers>
+                                                                        </ControlTemplate>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding HasManualInstallFolder}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
+                                                </Grid>
+                                            </StackPanel>
+                                            <Button
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Command="{Binding DataContext.BrowseInstallFolderCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource RoundedButton}">
+                                                SELECT FOLDER
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                    <Border Height="0.25" Background="White" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Border>
+</Page>

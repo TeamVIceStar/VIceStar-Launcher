@@ -1,0 +1,14 @@
+build/
+out/
+.vs/
+.vscode/
+.cache/
+CMakeUserPresets.json
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# Worktrees of Claude Code agents
+.claude/worktrees/

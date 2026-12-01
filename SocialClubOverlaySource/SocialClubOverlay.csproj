@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseTestHarness Condition="'$(UseTestHarness)' == ''">true</UseTestHarness>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseTestHarness)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEST_HARNESS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Games\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="GameProfiles\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Mods\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Avatars\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="social-club-logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="pencil-icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="settings-menu-settings.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="settings-menu-back.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="settings-menu-quit.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Boheld-Five.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="exFont-License.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="launcher-integration.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="portwatch-status.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="docs\**\*.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildNativeOverlayHook" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(UseTestHarness)' != 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Native\BuildNativeOverlay.ps1&quot; -OutputRoot &quot;$(TargetDir)Native&quot;" />
+  </Target>
+  <Target Name="PublishNativeOverlayHook" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true' and '$(UseTestHarness)' != 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Native\BuildNativeOverlay.ps1&quot; -OutputRoot &quot;$(PublishDir)Native&quot;" />
+  </Target>
+  <Target Name="BuildMonitorNative" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(UseTestHarness)' != 'true'">
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\MonitorSource\Cargo.toml&quot; --release --target x86_64-pc-windows-msvc" />
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\MonitorSource\Cargo.toml&quot; --release --target i686-pc-windows-msvc" />
+    <MakeDir Directories="$(TargetDir)Native\x64;$(TargetDir)Native\x86" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\MonitorSource\target\x86_64-pc-windows-msvc\release\vicestar_sysmon.dll" DestinationFolder="$(TargetDir)Native\x64" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\MonitorSource\target\i686-pc-windows-msvc\release\vicestar_sysmon.dll" DestinationFolder="$(TargetDir)Native\x86" />
+  </Target>
+  <Target Name="PublishNativeMonitor" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true' and '$(UseTestHarness)' != 'true'">
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\MonitorSource\Cargo.toml&quot; --release --target x86_64-pc-windows-msvc" />
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\MonitorSource\Cargo.toml&quot; --release --target i686-pc-windows-msvc" />
+    <MakeDir Directories="$(PublishDir)Native\x64;$(PublishDir)Native\x86" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\MonitorSource\target\x86_64-pc-windows-msvc\release\vicestar_sysmon.dll" DestinationFolder="$(PublishDir)Native\x64" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\MonitorSource\target\i686-pc-windows-msvc\release\vicestar_sysmon.dll" DestinationFolder="$(PublishDir)Native\x86" />
+  </Target>
+</Project>

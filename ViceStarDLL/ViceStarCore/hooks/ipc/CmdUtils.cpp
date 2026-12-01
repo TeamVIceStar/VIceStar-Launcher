@@ -1,0 +1,95 @@
+﻿#include "pch.h"
+#include "hooks/ipc/CmdUtils.h"
+
+#include <cstring>
+#include <iterator>
+
+#include "core/Constants.h"
+#include "core/Logger.h"
+#include "hooks/ipc/CmdUser.h"
+#include "hooks/ipc/IPCBus.h"
+#include "hooks/ipc/IpcReply.h"
+#include "hooks/ipc/PipeWatch.h"
+#include "hooks/ipc/SteamCapture.h"
+
+namespace vs::hooks::CmdUtils {
+namespace {
+
+constexpr const char* kModule = "IPC.Utils";
+using namespace vs::constants;
+
+// IClientUtils::GetAPICallResult request args.
+struct GetAPICallResultRequest {
+    std::uint64_t hSteamAPICall;     // +0
+    std::uint32_t cubCallback;       // +8
+    std::uint32_t iCallbackExpected; // +12
+};
+
+// IClientUtils::GetAppID
+//   SpawnProcess rewrites the GameID to 480 for ViceStarOnline games, so steamclient
+//   returns 480 here. Restore the real app id in the reply.
+void GetAppID(steam::CSteamPipeClient* pipe, steam::CUtlBuffer*, steam::CUtlBuffer* pWrite) {
+    const steam::AppId realAppId = pipewatch::AppIdForPipe(pipe);
+    if (!realAppId || !ipcreply::CanWrite(pWrite, 5))
+        return;
+
+    steam::AppId current = 0;
+    std::memcpy(&current, pWrite->Base() + 1, sizeof(current));
+    if (current == realAppId)
+        return;
+
+    ipcreply::WriteU32(pWrite, 1, realAppId);
+    AC_LOG_DEBUG_ONCE(kModule, "GetAppID: %u -> %u", current, realAppId);
+}
+
+// Injects k_EResultOK for a recorded encrypted-app-ticket async call.
+// Reply layout: [tag][success=1][EResult m_eResult][trailing 0].
+bool InjectEncryptedAppTicketResult(steam::CUtlBuffer* pWrite, std::uint64_t asyncCall) {
+    constexpr std::int32_t kEResultBytes = 4;
+    constexpr std::int32_t total = 1 + 1 + kEResultBytes + 1;
+    if (!pWrite || !pWrite->Base() || pWrite->TellPut() < total)
+        return false;
+
+    // Validate capacity before claiming. Once the fixed-size response passes
+    // this check, writing it cannot fail; a short-buffer retry therefore keeps
+    // the pending correlation intact.
+    const auto appId = CmdUser::ClaimETicketAsyncCall(asyncCall);
+    if (!appId)
+        return false;
+
+    ipcreply::Begin(pWrite);
+    pWrite->Base()[1] = 1;
+    ipcreply::WriteU32(pWrite, 2, kEResultOk);
+    pWrite->Base()[2 + kEResultBytes] = 0;
+
+    AC_LOG_DEBUG_ONCE(kModule, "GetAPICallResult: EncryptedAppTicketResponse OK (app %u).", *appId);
+    return true;
+}
+
+// IClientUtils::GetAPICallResult
+//   Only the encrypted-app-ticket response is handled. Achievement/user-stats
+//   callbacks are intentionally NOT processed (achievement code is excluded).
+void GetAPICallResult(steam::CSteamPipeClient*, steam::CUtlBuffer* pRead, steam::CUtlBuffer* pWrite) {
+    if (!pRead || !pRead->Base() ||
+        pRead->TellPut() < static_cast<std::int32_t>(kIpcArgsOffset + sizeof(GetAPICallResultRequest))) {
+        return;
+    }
+    GetAPICallResultRequest req{};
+    std::memcpy(&req, pRead->Base() + kIpcArgsOffset, sizeof(req));
+
+    if (req.iCallbackExpected == kCallbackEncryptedAppTicketResponse) {
+        InjectEncryptedAppTicketResult(pWrite, req.hSteamAPICall);
+    }
+}
+
+const IpcHandlerEntry kEntries[] = {
+    {ipc_iface::kClientUtils, ipc_hash::kClientUtils_GetAppID, "IClientUtils::GetAppID", GetAppID},
+    {ipc_iface::kClientUtils, ipc_hash::kClientUtils_GetAPICallResult, "IClientUtils::GetAPICallResult",
+     GetAPICallResult},
+};
+
+} // namespace
+
+void Register() { RegisterIpcHandlers(kEntries, std::size(kEntries)); }
+
+} // namespace vs::hooks::CmdUtils

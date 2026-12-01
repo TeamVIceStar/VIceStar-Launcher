@@ -1,0 +1,62 @@
+<Page
+    x:Class="RockstarGamesLauncher.Views.Settings.SettingsLegalView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Border>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="135" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border
+                Grid.Row="1"
+                Width="750"
+                Margin="0,-32,0,0"
+                Padding="50,0,50,0"
+                HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Stretch">
+                    <Border Padding="0,20,0,20">
+                        <DockPanel>
+                            <Label VerticalAlignment="Center" FontSize="16">Terms of Service</Label>
+                            <Button Tag="Terms of Service" Click="ViewPolicy_Click" HorizontalAlignment="Right" Style="{StaticResource RoundedButton}">
+                                VIEW POLICY
+                            </Button>
+                        </DockPanel>
+                    </Border>
+                    <Border Height="0.25" Background="White" />
+                    <Border Padding="0,20,0,20">
+                        <DockPanel>
+                            <Label VerticalAlignment="Center" FontSize="16">Privacy Policy</Label>
+                            <Button Tag="Privacy Policy" Click="ViewPolicy_Click" HorizontalAlignment="Right" Style="{StaticResource RoundedButton}">
+                                VIEW POLICY
+                            </Button>
+                        </DockPanel>
+                    </Border>
+                    <Border Height="0.25" Background="White" />
+                    <Border Padding="0,20,0,20">
+                        <DockPanel>
+                            <Label VerticalAlignment="Center" FontSize="16">End User License Agreement</Label>
+                            <Button Tag="End User License Agreement" Click="ViewPolicy_Click" HorizontalAlignment="Right" Style="{StaticResource RoundedButton}">
+                                VIEW POLICY
+                            </Button>
+                        </DockPanel>
+                    </Border>
+                    <Border Height="0.25" Background="White" />
+                    <Border Padding="0,20,0,20">
+                        <DockPanel>
+                            <Label VerticalAlignment="Center" FontSize="16">Third-Party Licenses</Label>
+                            <Button Tag="Third-Party Licenses" Click="ViewPolicy_Click" HorizontalAlignment="Right" Style="{StaticResource RoundedButton}">
+                                VIEW POLICY
+                            </Button>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Page>

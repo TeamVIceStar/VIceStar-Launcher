@@ -1,0 +1,37 @@
+ViceStar — UMOWA LICENCYJNA UŻYTKOWNIKA KOŃCOWEGO
+Data wejścia w życie: 26 listopada 2026 r
+Licencjodawca: ViceStarTeam
+Kontakt: GitHub Issues for the ViceStar project repository
+
+1. Umowa
+Niniejsza Umowa licencyjna użytkownika końcowego („Umowa”) reguluje aplikację ViceStar i towarzyszącą jej dokumentację („Oprogramowanie uruchamiające”), dostarczoną przez firmę ViceStarTeam („Licencjodawca”, „my”, „nas” lub „nasz”). Instalując lub korzystając z oprogramowania Launcher, wyrażasz zgodę na niniejszą Umowę. Jeśli nie wyrażasz zgody, nie instaluj go ani nie używaj.
+
+2. Licencja na Oprogramowanie Launcher
+Z zastrzeżeniem niniejszej Umowy Licencjodawca udziela ograniczonej, osobistej, niewyłącznej, niezbywalnej i odwołalnej licencji na instalację i używanie Oprogramowania Launchera zgodnie z jego przeznaczeniem. Niniejsza licencja obejmuje wyłącznie Oprogramowanie Launcher. Nie przyznaje żadnej licencji ani prawa własności do gry, pliku gry, konta, usługi, marki ani innych materiałów stron trzecich.
+
+3. Zamierzona funkcja i niezależny status
+ViceStar to niezależny interfejs, który może zlokalizować i uruchomić lokalne pliki wykonywalne gier wybrane lub wykryte na Twoim urządzeniu. Może także żądać pakietów Lua społeczności i zarządzać nimi za pośrednictwem LuaTools w folderze Steam wybranym przez użytkownika. Nie jest powiązany, wspierany, sponsorowany ani autoryzowany przez Rockstar Games, Take-Two Interactive, żadnego wydawcę gier ani żadną witrynę sklepową.
+
+4. Żadnego kodu gry ani obejścia
+Oprogramowanie Launcher nie zawiera kodu źródłowego ani kodu wykonywalnego gry pobranego z Grand Theft Auto, Red Dead Redemption lub innych gier Rockstar. Na żądanie użytkownika jego integracja LuaTools może pobierać pakiety społeczności Lua i manifestować metadane; nie zapewnia pełnej instalacji gier ani nie zapewnia własności gry ani praw dostępu. Użytkownicy są odpowiedzialni za korzystanie z pakietów społecznościowych i lokalnych kopii gier zgodnie z obowiązującym prawem i warunkami stron trzecich.
+
+5. Twoje kopie i umowy z podmiotami trzecimi
+Użytkownik odpowiada za uzyskanie i używanie kopii gier zgodnie z obowiązującym prawem oraz odpowiednim wydawcą, witryną sklepową, platformą i warunkami gry. Może to obejmować instalacje lokalne lub kopie zapasowe w konfiguracjach zgodności, takich jak Steam Deck lub macOS, jeśli są obsługiwane, ale niniejsza Umowa nie określa, czy tworzenie lub używanie „zrzutu” lub kopii zapasowej jest zgodne z prawem lub licencjonowane. Oprogramowanie Launcher nie daje użytkownikowi prawa do kopiowania, uruchamiania, modyfikowania lub uzyskiwania dostępu do gry lub usługi online. Oprogramowanie i usługi stron trzecich podlegają ich własnym licencjom i warunkom.
+
+6. Ograniczenia
+Nie możesz używać Oprogramowania uruchamiającego w celu obejścia technicznych środków ochronnych; uzyskać nieautoryzowany dostęp; rozpowszechniać, hostować lub ułatwiać dostęp do nieautoryzowanych plików gier; zakłócać działanie usług online lub gier wieloosobowych; naruszać prawa lub warunki osób trzecich; lub naruszać obowiązujące prawo. Nie wolno usuwać powiadomień z oprogramowania Launcher ani błędnie przedstawiać go jako oficjalnego oprogramowania Rockstar lub wydawcy.
+
+7. Materiały własnościowe i obce
+Licencjodawca i jego licencjodawcy zachowują wszelkie prawa do Oprogramowania Launcher z wyjątkiem powyższej ograniczonej licencji. Biblioteki stron trzecich podlegają własnym licencjom wymienionym w części Licencje stron trzecich. Nazwy gier, logo, grafiki i inne znaki należą do ich odpowiednich właścicieli. Ich dodanie nie powoduje przeniesienia własności ani nie oznacza poparcia.
+
+8. Zakończenie
+Licencja wygasa automatycznie w przypadku istotnego naruszenia niniejszej Umowy. Musisz wówczas zaprzestać używania i usunąć kopie oprogramowania uruchamiającego znajdujące się pod twoją kontrolą. Sekcje, które ze względu na swój charakter powinny być kontynuowane, w tym własność, zastrzeżenia i ograniczenia odpowiedzialności, pozostają w mocy po rozwiązaniu umowy.
+
+9. Wyłączenie gwarancji i ograniczenia odpowiedzialności
+W maksymalnym zakresie dozwolonym przez prawo Oprogramowanie Launchera jest dostarczane „takie, jakie jest” i „w miarę dostępności”, bez wyraźnych lub dorozumianych gwarancji, w tym gwarancji wartości handlowej, przydatności do określonego celu, tytułu i nienaruszania praw. W maksymalnym zakresie dozwolonym przez prawo Licencjodawca nie ponosi odpowiedzialności za szkody pośrednie, przypadkowe, szczególne, wynikowe, przykładowe lub karne, ani za utratę danych, zysków lub dostępu wynikającą z korzystania z Oprogramowania Launcher. Nic tutaj nie ogranicza praw ani odpowiedzialności, których nie można prawnie ograniczyć.
+
+10. Obowiązujące prawo i kontakt
+Pytania dotyczące niniejszej Umowy można przesyłać za pośrednictwem GitHub Issues for the ViceStar project repository. Żadne z postanowień niniejszej Umowy nie ogranicza obowiązkowych praw przewidzianych przez przepisy prawa, które Cię dotyczą.
+
+UWAGA
+Niniejszy dokument stanowi projekt ViceStar, a nie poradę prawną i nie stanowi gwarancji przed roszczeniami. Poproś wykwalifikowanego doradcę o sprawdzenie go przed dystrybucją. Nie zastępuje ani nie modyfikuje żadnej licencji na grę, platformę ani witrynę sklepową.

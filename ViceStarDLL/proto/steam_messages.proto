@@ -1,0 +1,276 @@
+// AetherCore — minimal Steam protobuf definitions.
+//
+// Only the messages the wire-level subsystems actually touch are declared here,
+// keeping the generated code small.
+
+syntax = "proto2";
+
+// ---------------------------------------------------------------------------
+// Common protobuf header that prefixes every framed message body.
+// ---------------------------------------------------------------------------
+message CMsgProtoBufHeader {
+    optional fixed64 steamid = 1;
+    optional int32 client_sessionid = 2;
+    optional uint32 routing_appid = 3;
+    optional fixed64 jobid_source = 10 [default = 18446744073709551615];
+    optional fixed64 jobid_target = 11 [default = 18446744073709551615];
+    optional string target_job_name = 12;
+    optional int32 eresult = 13 [default = 2];
+}
+
+// ---------------------------------------------------------------------------
+// CMsgClientRequestEncryptedAppTicketResponse (eMsg 5527) — wire-level ETicket
+// fallback. Only the fields we inspect/patch are declared.
+// ---------------------------------------------------------------------------
+message EncryptedAppTicket {
+    optional uint32 ticket_version_no = 1;
+    optional uint32 crc_encryptedticket = 2;
+    optional uint32 cb_encrypteduserdata = 3;
+    optional uint32 cb_encrypted_appownershipticket = 4;
+    optional bytes encrypted_ticket = 5;
+}
+
+message CMsgClientRequestEncryptedAppTicketResponse {
+    optional uint32 app_id = 1;
+    optional int32 eresult = 2 [default = 2];
+    optional EncryptedAppTicket encrypted_app_ticket = 3;
+}
+
+// ---------------------------------------------------------------------------
+// CMsgClientPICSProductInfoRequest (eMsg 8903) — access-token injection.
+// ---------------------------------------------------------------------------
+message CMsgClientPICSProductInfoRequest {
+    message AppInfo {
+        optional uint32 appid = 1;
+        optional uint64 access_token = 2;
+        optional bool only_public_obsolete = 3;
+    }
+    message PackageInfo {
+        optional uint32 packaged = 1;
+        optional uint64 access_token = 2;
+    }
+    repeated PackageInfo packages = 1;
+    repeated AppInfo apps = 2;
+    optional bool meta_data_only = 3;
+    optional uint32 num_prev_failed = 4;
+    optional uint32 OBSOLETE_supports_package_tokens = 5;
+    optional uint32 sequence_number = 6;
+    optional bool single_response = 7;
+}
+
+// ---------------------------------------------------------------------------
+// CMsgClientPersonaState (eMsg 766) — local inject + AetherOnline patch.
+// Only the fields we read/patch are declared.
+// ---------------------------------------------------------------------------
+message CMsgClientPersonaState {
+    message Friend {
+        message KV {
+            optional string key = 1;
+            optional string value = 2;
+        }
+        optional fixed64 friendid = 1;
+        optional uint32 game_played_app_id = 3;
+        optional string game_name = 55;
+        optional fixed64 gameid = 56;
+        // CM-recycled GamePlayed.game_data_blob for masked sessions.
+        optional bytes game_data_blob = 60;
+        repeated KV rich_presence = 71;
+    }
+    optional uint32 status_flags = 1;
+    repeated Friend friends = 2;
+}
+
+// ---------------------------------------------------------------------------
+// CMsgClientGamesPlayed (eMsg 742 / 5410) — presence tracking + extra_info.
+// Field numbers match OpenSteamTool / Steam wire layout.
+// ---------------------------------------------------------------------------
+message CMsgClientGamesPlayed {
+    message GamePlayed {
+        optional uint64 steam_id_gs = 1;
+        optional fixed64 game_id = 2;
+        optional string game_extra_info = 7;
+        // Raw-bytes appid channel for masked sessions; field
+        // number verified against the complete Steam protobuf set.
+        optional bytes game_data_blob = 8;
+
+        // Field numbers verified against SteamKit / SteamDatabase Protobufs.
+        // Read-only: the ShowOnline diagnostics print them to show what identity
+        // the client advertises; owner_id is reserved for the Family-Sharing
+        // fallback.
+        optional uint32 process_id = 9;
+        optional uint32 game_flags = 11;
+        optional uint32 owner_id = 12;
+    }
+    repeated GamePlayed games_played = 1;
+}
+
+// ---------------------------------------------------------------------------
+// CMsgClientRichPresenceUpload (eMsg 7501) — capture game RP key/values.
+// ---------------------------------------------------------------------------
+message CMsgClientRichPresenceUpload {
+    optional bytes rich_presence_kv = 1;
+}
+
+// ---------------------------------------------------------------------------
+// ContentServerDirectory.GetManifestRequestCode (151/147 service job) —
+// manifest-request-code fallback bridge.
+// ---------------------------------------------------------------------------
+message CContentServerDirectory_GetManifestRequestCode_Request {
+    optional uint32 app_id = 1;
+    optional uint32 depot_id = 2;
+    optional uint64 manifest_id = 3;
+    optional string app_branch = 4;
+    optional string branch_password_hash = 5;
+}
+
+message CContentServerDirectory_GetManifestRequestCode_Response {
+    optional uint64 manifest_request_code = 1;
+}
+
+// ---------------------------------------------------------------------------
+// Achievement / UserStats subsystem (eMsg 151, 818, 819, 5466)
+// ---------------------------------------------------------------------------
+
+message CPlayer_GetUserStats_Request {
+    optional uint64 steamid = 1;
+    optional uint32 appid = 2;
+    optional bytes sha_schema = 3;
+    optional uint32 crc_stats = 4;
+}
+
+message CPlayer_GetUserStats_Response {
+    message Unlock_Time {
+        optional uint32 achievement_bit = 1;
+        optional fixed32 unlock_time = 2;
+    }
+
+    message Stats {
+        optional uint32 stat_id = 1;
+        optional uint32 stat_value = 2;
+        repeated .CPlayer_GetUserStats_Response.Unlock_Time unlock_times = 3;
+    }
+
+    optional bytes sha_schema = 1;
+    optional uint32 crc_stats = 2;
+    optional bytes schema = 3;
+    repeated .CPlayer_GetUserStats_Response.Stats stats = 4;
+}
+
+message CMsgClientGetUserStats {
+    optional fixed64 game_id = 1;
+    optional uint32 crc_stats = 2;
+    optional int32 schema_local_version = 3;
+    optional fixed64 steam_id_for_user = 4;
+}
+
+message CMsgClientGetUserStatsResponse {
+    message Stats {
+        optional uint32 stat_id = 1;
+        optional uint32 stat_value = 2;
+    }
+
+    message Achievement_Blocks {
+        optional uint32 achievement_id = 1;
+        repeated fixed32 unlock_time = 2;
+    }
+
+    optional fixed64 game_id = 1;
+    optional int32 eresult = 2 [default = 2];
+    optional uint32 crc_stats = 3;
+    optional bytes schema = 4;
+    repeated .CMsgClientGetUserStatsResponse.Stats stats = 5;
+    repeated .CMsgClientGetUserStatsResponse.Achievement_Blocks achievement_blocks = 6;
+}
+
+// ---------------------------------------------------------------------------
+// Client achievement page (Player.GetGameAchievements#1, Player.GetUserAchievements
+// #1) - the service path behind library -> game page -> Achievements.
+//
+// Field numbers and wire types were measured on the client (build 1793740892)
+// and match the descriptor in steamclient64.dll.
+// The names are Aether's. Only the fields a rebuild has to reproduce are
+// declared: the remaining ones stay unknown fields on the wire and survive a
+// re-serialization untouched.
+//
+// Valve's user reply lists only the achievements that are unlocked or that
+// carry a progress value. A rebuild lists every schema achievement instead: the
+// page reads its rows from this reply, and a locked achievement with no entry
+// (or no progress_float) leaves the section blank.
+// ---------------------------------------------------------------------------
+message CPlayer_GetGameAchievements_Request {
+    optional uint32 appid = 1;
+    optional string language = 2;
+    optional bool hash_only = 3;
+}
+
+message CPlayer_GetGameAchievements_Response {
+    message Achievement {
+        optional string internal_name = 1;
+        optional string name = 2;
+        optional string description = 3;
+        optional string icon = 4;
+        optional string icon_gray = 5;
+        optional uint32 hidden = 6;
+        optional string global_percent = 7;
+        optional uint32 internal_key = 8;
+        optional uint32 groupid = 11;
+    }
+
+    message Group {
+        optional uint32 groupid = 1;
+    }
+
+    repeated .CPlayer_GetGameAchievements_Response.Achievement achievements = 1;
+    optional int32 schema_version = 2;
+    repeated .CPlayer_GetGameAchievements_Response.Group groups = 3;
+    optional uint32 schema_hash = 4;
+}
+
+message CPlayer_GetUserAchievements_Request {
+    optional uint64 steamid = 1;
+    optional uint32 appid = 2;
+}
+
+message CPlayer_GetUserAchievements_Response {
+    message Achievement {
+        optional uint32 internal_key = 1;
+        optional bool unlocked = 2;
+        optional fixed32 unlock_time = 3;
+        optional int32 progress_int = 4;
+        optional float progress_float = 5; // a rebuild always sets it: the row reads it
+    }
+
+    message Group {
+        optional uint32 groupid = 1;
+        optional bool is_achievable = 2;
+        // Measured on Valve's reply; a rebuild leaves them absent.
+        optional uint32 unlocked = 3;
+        optional uint32 complete = 4;
+        optional fixed32 completed_at = 9;
+    }
+
+    repeated .CPlayer_GetUserAchievements_Response.Achievement achievements = 1;
+    optional int32 schema_version = 2;
+    optional uint32 schema_hash = 3;
+    repeated .CPlayer_GetUserAchievements_Response.Group groups = 4;
+}
+
+message CMsgClientStoreUserStats2 {
+    message Stats {
+        optional uint32 stat_id = 1;
+        optional uint32 stat_value = 2;
+    }
+
+    message Achievement {
+        optional uint32 achievement_id = 1;
+        optional uint32 unlock_time = 2;
+    }
+
+    optional fixed64 game_id = 1;
+    optional fixed64 setter_steam_id = 2;
+    optional fixed64 settee_steam_id = 3;
+    optional uint64 crc_stats = 4;
+    optional int32 schema_local_version = 5;
+    repeated .CMsgClientStoreUserStats2.Stats stats = 6;
+    repeated .CMsgClientStoreUserStats2.Achievement achievement_blocks = 7;
+}

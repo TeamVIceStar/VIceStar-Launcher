@@ -1,0 +1,199 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>Resources\Icons\RockstarGamesLogo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DiscordSocialSdkRoot Condition="'$(DISCORD_SOCIAL_SDK_ROOT)' != ''">$(DISCORD_SOCIAL_SDK_ROOT)</DiscordSocialSdkRoot>
+    <DiscordSocialSdkRoot Condition="'$(DiscordSocialSdkRoot)' == ''">$(MSBuildProjectDirectory)\..\third_party\discord_social_sdk</DiscordSocialSdkRoot>
+    <DiscordSocialSdkAvailable Condition="Exists('$(DiscordSocialSdkRoot)\include\discordpp.h') and Exists('$(DiscordSocialSdkRoot)\lib\release\discord_partner_sdk.lib') and Exists('$(DiscordSocialSdkRoot)\bin\release\discord_partner_sdk.dll')">true</DiscordSocialSdkAvailable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="NewFolder\**" />
+    <EmbeddedResource Remove="NewFolder\**" />
+    <None Remove="NewFolder\**" />
+    <Page Remove="NewFolder\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Icons\CloseIcon.png" />
+    <None Remove="Resources\Icons\gta-vi.png" />
+    <None Remove="Resources\Icons\gta-iv.png" />
+    <None Remove="Resources\Icons\gta-v.png" />
+    <None Remove="Resources\Icons\LeftIcon.png" />
+    <None Remove="Resources\Icons\MinimizeIcon.png" />
+    <None Remove="Resources\Icons\MaximizeIcon.png" />
+    <None Remove="Resources\Icons\rdr2.png" />
+    <None Remove="Resources\Icons\gta-trilogy.png" />
+    <None Remove="Resources\Icons\RightIcon.png" />
+    <None Remove="Resources\Icons\RockstarGamesLogo.ico" />
+    <None Remove="Resources\Gifs\logo_loading_grey_128.gif" />
+    <None Remove="Resources\Icons\Sidebar.png" />
+    <None Remove="Resources\Images\GTAIVBackground.png" />
+    <None Remove="Resources\Images\GTAIVLogo.png" />
+    <None Remove="Resources\Images\GTAVIBackground.png" />
+    <None Remove="Resources\Images\GTAVILogo.png" />
+    <None Remove="Resources\Images\GTAVBackground.png" />
+    <None Remove="Resources\Images\GTAVLogo.png" />
+    <None Remove="Resources\Images\RDR2Background.png" />
+    <None Remove="Resources\Images\RDR2Logo.png" />
+    <None Remove="Resources\Images\GTATrilogyBackground.png" />
+    <None Remove="Resources\Images\GTATrilogyLogo.png" />
+    <None Remove="Resources\Images\RockstarGamesLogo.png" />
+    <None Remove="Resources\Images\DefaultAvatar.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Icons\RockstarGamesLogo.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Gifs\logo_loading_grey_128.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Native\ViceStarBridge\runtime\ViceStarBridge.dll">
+      <Link>ViceStarBridge.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- Optional GTA VI companion runtime supplied by the local build environment. -->
+    <Content Include="Native\ViceStarBridge\runtime\ViceStarRAGEhandler.dll"
+             Condition="Exists('Native\ViceStarBridge\runtime\ViceStarRAGEhandler.dll')">
+      <Link>ViceStarRAGEhandler.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Native\ViceStarBridge\runtime\ViceStarCore.dll">
+      <Link>ViceStarCore.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Native\ViceStarBridge\runtime\ViceStarPayload.dll">
+      <Link>ViceStarPayload.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Native\ViceStarBridge\runtime\xinput1_4.dll">
+      <Link>xinput1_4.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Patches\*.zip" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Icons\CloseIcon.png" />
+    <Resource Include="Resources\Icons\gta-vi.png" />
+    <Resource Include="Resources\Icons\gta-iv.png" />
+    <Resource Include="Resources\Icons\gta-v.png" />
+    <Resource Include="Resources\Icons\LeftIcon.png" />
+    <Resource Include="Resources\Icons\rdr2.png" />
+    <Resource Include="Resources\Icons\gta-trilogy.png" />
+    <Resource Include="Resources\Icons\RightIcon.png" />
+    <Resource Include="Resources\Icons\RockstarGamesLogo.ico" />
+    <Resource Include="Resources\Icons\Sidebar.png" />
+    <Resource Include="Resources\Icons\MinimizeIcon.png" />
+    <Resource Include="Resources\Icons\MaximizeIcon.png" />
+    <Resource Include="Resources\Images\GTAVIBackground.png" />
+    <Resource Include="Resources\Images\GTAVILogo.png" />
+    <Resource Include="Resources\Images\GTAIVBackground.png" />
+    <Resource Include="Resources\Images\RDR2Background.png" />
+    <Resource Include="Resources\Images\GTATrilogyBackground.png" />
+    <Resource Include="Resources\Images\GTAVBackground.png" />
+    <Resource Include="Resources\Images\GTAIVLogo.png" />
+    <Resource Include="Resources\Images\GTAVLogo.png" />
+    <Resource Include="Resources\Images\RDR2Logo.png" />
+    <Resource Include="Resources\Images\GTATrilogyLogo.png" />
+    <Resource Include="Resources\Images\GTATrilogyGTAIII.png" />
+    <Resource Include="Resources\Images\GTATrilogyViceCity.png" />
+    <Resource Include="Resources\Images\GTATrilogySanAndreas.png" />
+    <Resource Include="Resources\Images\RockstarGamesLogo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\DefaultAvatar.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\Data\games.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Legal\**\*.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Languages\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="DownloadPatches" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\Tools\DownloadPatches.ps1&quot; -PatchesDir &quot;$(MSBuildProjectDirectory)\Resources\Patches&quot;" />
+    <ItemGroup>
+      <_DownloadedPatchZips Include="Resources\Patches\*.zip" Exclude="@(EmbeddedResource)" />
+      <EmbeddedResource Include="@(_DownloadedPatchZips)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="BuildViceStarCoreRuntime" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\Tools\BuildViceStarCore.ps1&quot; -OutputRoot &quot;$(MSBuildProjectDirectory)\Native\ViceStarBridge\runtime&quot;" />
+  </Target>
+  <Target Name="BuildSocialClubOverlayCompanion" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\SocialClubOverlaySource\SocialClubOverlay.csproj&quot; -c $(Configuration) -r win-x64 --self-contained true -p:UseTestHarness=false -o &quot;$(TargetDir)SocialClubOverlay&quot;" />
+  </Target>
+
+  <Target Name="BuildDiscordPresenceHost" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher' and '$(DiscordSocialSdkAvailable)' == 'true'">
+    <Exec Command="cmake -S &quot;$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost&quot; -B &quot;$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\build&quot; -A x64" />
+    <Exec Command="cmake --build &quot;$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\build&quot; --config Release" />
+  </Target>
+
+  <Target Name="CopyDiscordPresenceRuntimeToBuildOutput" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <ItemGroup>
+      <DiscordPresenceRuntime Include="$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\runtime\DiscordPresenceHost.exe" />
+      <DiscordPresenceRuntime Include="$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\runtime\discord_partner_sdk.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DiscordPresenceRuntime)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyDiscordPresenceRuntimeToPublishOutput" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <ItemGroup>
+      <DiscordPresenceRuntime Include="$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\runtime\DiscordPresenceHost.exe" />
+      <DiscordPresenceRuntime Include="$(MSBuildProjectDirectory)\..\Native\DiscordPresenceHost\runtime\discord_partner_sdk.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DiscordPresenceRuntime)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="PublishSocialClubOverlayCompanion" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\SocialClubOverlaySource\SocialClubOverlay.csproj&quot; -c $(Configuration) -r win-x64 --self-contained true -p:UseTestHarness=false -o &quot;$(PublishDir)SocialClubOverlay&quot;" />
+  </Target>
+
+  <Target Name="BuildGTAVILoaderCompanion" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\GTAVILoader\GTAVILoader.csproj&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(TargetDir)GTAVILoader&quot;" />
+  </Target>
+
+  <Target Name="PublishGTAVILoaderCompanion" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'RockstarGamesLauncher'">
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\GTAVILoader\GTAVILoader.csproj&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(PublishDir)GTAVILoader&quot;" />
+  </Target>
+
+</Project>

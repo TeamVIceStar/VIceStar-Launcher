@@ -1,0 +1,315 @@
+<Window
+    x:Class="RockstarGamesLauncher.Views.Controls.GameManifestSettingsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="860"
+    Height="540"
+    MinWidth="720"
+    MinHeight="460"
+    WindowStartupLocation="CenterOwner"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    AllowsTransparency="True"
+    Background="Transparent">
+    <Window.Resources>
+        <Style x:Key="DialogScrollBar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbFill" Margin="2,0" Background="White" CornerRadius="4" />
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbFill" Property="Background" Value="#FFAB00" /></Trigger>
+                                                <Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbFill" Property="Background" Value="#FFAB00" /></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkInput" TargetType="TextBox">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Background" Value="#1C1F23" />
+            <Setter Property="Foreground" Value="#E6E6E6" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="BorderBrush" Value="#34383D" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style x:Key="DarkOutlineButton" TargetType="Button">
+            <Setter Property="Padding" Value="18,9" />
+            <Setter Property="Background" Value="#171A1E" />
+            <Setter Property="Foreground" Value="#E5E5E5" />
+            <Setter Property="BorderBrush" Value="#404449" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="20" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBg" Property="BorderBrush" Value="#FFAB00" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBg" Property="Background" Value="#282B2F" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBg" Property="Opacity" Value="0.45" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="OrangeActionButton" TargetType="Button" BasedOn="{StaticResource DarkOutlineButton}">
+            <Setter Property="Background" Value="#FFAB00" />
+            <Setter Property="Foreground" Value="#151618" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBg" Background="{TemplateBinding Background}" CornerRadius="20" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBg" Property="Opacity" Value="0.88" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBg" Property="Opacity" Value="0.72" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBg" Property="Opacity" Value="0.45" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ApplyChangesButton" TargetType="Button" BasedOn="{StaticResource OrangeActionButton}">
+            <Setter Property="Width" Value="124" />
+            <Setter Property="Height" Value="34" />
+        </Style>
+
+        <Style x:Key="ManifestTabButton" TargetType="Button">
+            <Setter Property="MinWidth" Value="124" />
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Background" Value="#171A1E" />
+            <Setter Property="Foreground" Value="#A6A8AC" />
+            <Setter Property="BorderBrush" Value="#383B40" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="TabBg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabBg" Property="BorderBrush" Value="#FFAB00" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="TabBg" Property="Background" Value="#25282D" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GameSettingCheckBox" TargetType="CheckBox">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="CheckBorder" Background="#17191D" BorderBrush="#85888D"
+                                BorderThickness="1" CornerRadius="1">
+                            <Path x:Name="CheckMark" Data="M 3,9 L 7,13 L 15,4" Stroke="#151618"
+                                  StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square"
+                                  Visibility="Collapsed" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckBorder" Property="Background" Value="#FFAB00" />
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#FFAB00" />
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#FFAB00" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="CheckBorder" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <ControlTemplate x:Key="ManifestEnabledToggle" TargetType="CheckBox">
+            <Grid Width="42" Height="22" Background="Transparent">
+                <Border x:Name="ToggleTrack" Background="#35383D" CornerRadius="11" />
+                <Ellipse x:Name="ToggleThumb" Width="16" Height="16" Margin="3,0,0,0" HorizontalAlignment="Left" Fill="#D7D8D9" />
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="ToggleTrack" Property="Background" Value="#FFAB00" />
+                    <Setter TargetName="ToggleThumb" Property="Fill" Value="#151618" />
+                    <Setter TargetName="ToggleThumb" Property="HorizontalAlignment" Value="Right" />
+                    <Setter TargetName="ToggleThumb" Property="Margin" Value="0,0,3,0" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleTrack" Property="Opacity" Value="0.85" /></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ToggleTrack" Property="Opacity" Value="0.4" /></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Border Background="#111317" BorderBrush="#383B40" BorderThickness="1" CornerRadius="8">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="50" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <StackPanel Margin="0,0,46,0">
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="White" Text="Game Settings" />
+                    <TextBlock x:Name="GameNameText" Margin="0,5,0,0" FontSize="13" Foreground="#A6A8AC" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Click="Close_Click" Content="×" FontSize="22" Foreground="#999B9F"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" AutomationProperties.Name="Close">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="CloseBg" Background="Transparent" CornerRadius="4">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CloseBg" Property="Background" Value="#292C30" /><Setter Property="Foreground" Value="#D0D0D0" /></Trigger>
+                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="CloseBg" Property="Background" Value="#202226" /></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,14" Orientation="Horizontal">
+                <Button x:Name="GameSettingsTabButton" Click="GameSettingsTab_Click" Content="GAME SETTINGS" Style="{StaticResource ManifestTabButton}"
+                        Background="#26292E" Foreground="White" BorderBrush="#FFAB00" />
+                <Button x:Name="ManualTabButton" Click="ManualTab_Click" Content="DEPOT MANIFESTS" Style="{StaticResource ManifestTabButton}" />
+                <Button x:Name="AutomaticTabButton" Click="AutomaticTab_Click" Content="LATEST VERSION" Style="{StaticResource ManifestTabButton}" />
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+                <Grid x:Name="GameSettingsPanel">
+                    <StackPanel Margin="42,0,42,0" VerticalAlignment="Top">
+                        <Grid MinHeight="58">
+                            <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="#E6E6E6" Text="Rockstar Launcher fix" />
+                            <CheckBox x:Name="RockstarLauncherFixCheckBox" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      Style="{StaticResource GameSettingCheckBox}" AutomationProperties.Name="Rockstar Launcher fix" />
+                        </Grid>
+                        <Border Height="1" Background="#34373C" />
+                        <Grid MinHeight="58">
+                            <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="#E6E6E6" Text="Disable update for title" />
+                            <CheckBox x:Name="DisableTitleUpdatesCheckBox" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      Style="{StaticResource GameSettingCheckBox}" AutomationProperties.Name="Disable update for title" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <Grid x:Name="ManualPanel">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Margin="0,0,0,12" Padding="12,10" Background="#1B1E22" BorderBrush="#30343A" BorderThickness="1" CornerRadius="5">
+                        <TextBlock FontSize="12" Foreground="#C1C3C6" Text="Paste each depot’s manifest ID from SteamDB to select a specific game build. Leave a row disabled to let Steam update that depot normally." TextWrapping="Wrap" />
+                    </Border>
+                    <Grid Grid.Row="1" Margin="10,0,8,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock FontSize="10" FontWeight="Bold" Foreground="#8D9095" Text="DEPOT ID" />
+                        <TextBlock Grid.Column="1" FontSize="10" FontWeight="Bold" Foreground="#8D9095" Text="STEAMDB MANIFEST ID" />
+                        <TextBlock Grid.Column="2" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold" Foreground="#8D9095" Text="ENABLED" />
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ScrollViewer.Resources><Style BasedOn="{StaticResource DialogScrollBar}" TargetType="ScrollBar" /></ScrollViewer.Resources>
+                            <ItemsControl x:Name="ManifestRowsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <Grid MinHeight="50" Margin="0,2" Background="#17191D">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="150" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="100" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#E8E8E8" Text="{Binding DepotId}" />
+                                                <TextBox Grid.Column="1" Margin="0,6" Style="{StaticResource DarkInput}" Text="{Binding ManifestId, UpdateSourceTrigger=PropertyChanged}" />
+                                                <CheckBox Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}" Template="{StaticResource ManifestEnabledToggle}" AutomationProperties.Name="Enable manifest pin" />
+                                            </Grid>
+                                            <Border Height="1" Background="#292C31" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <Border x:Name="EmptyManifestPanel" Background="#17191D" BorderBrush="#30343A" BorderThickness="1" CornerRadius="5" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="28">
+                                <TextBlock HorizontalAlignment="Center" FontSize="15" Foreground="White" Text="No manifest entries found" />
+                                <TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="12" Foreground="#92959A" Text="This ViceStar package has no depot pins to edit." />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="AutomaticPanel" Visibility="Collapsed">
+                    <Border Background="#17191D" BorderBrush="#30343A" BorderThickness="1" CornerRadius="5" Padding="28">
+                        <StackPanel Width="620" MaxWidth="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock HorizontalAlignment="Center" TextAlignment="Center" FontSize="18" FontWeight="SemiBold" Foreground="White" Text="Use Steam’s latest version" />
+                            <TextBlock Margin="0,9,0,18" HorizontalAlignment="Center" MaxWidth="620" FontSize="13" Foreground="#A6A8AC"
+                                       Text="Remove the manifest pins from this game’s ViceStar Lua package so Steam can choose and update each depot normally."
+                                       TextAlignment="Center" TextWrapping="Wrap" />
+                            <Button x:Name="UseLatestButton" HorizontalAlignment="Center" Click="UseLatest_Click" Content="USE LATEST VERSION" Style="{StaticResource OrangeActionButton}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="DialogStatusText" Grid.Column="0" Margin="0,0,14,0" VerticalAlignment="Center" FontSize="12" Foreground="#A6A8AC" TextWrapping="Wrap" />
+                <Button x:Name="OpenSteamDbButton" Grid.Column="1" Margin="0,0,10,0" VerticalAlignment="Center"
+                        Click="OpenSteamDb_Click" Content="OPEN STEAMDB" Style="{StaticResource DarkOutlineButton}" />
+                <Button x:Name="ApplyButton" Grid.Column="2" VerticalAlignment="Center" Click="Apply_Click" Content="APPLY CHANGES"
+                        Style="{StaticResource ApplyChangesButton}" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

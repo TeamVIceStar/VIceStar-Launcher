@@ -1,0 +1,105 @@
+[
+  {
+    "slug": "gta-vi",
+    "name": "Grand Theft Auto VI",
+    "icon": "/Resources/Icons/gta-vi.png",
+    "logo": "/Resources/Images/GTAVILogo.png",
+    "bg_image": "/Resources/Images/GTAVIBackground.png",
+    "feed": [
+      {
+        "title": "Play GTA VI on PC early and easily with ViceStar's New Launcher",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/5171972o3ak5oa/b256fa44c02682ba4bf925c4d0935d05d957130d.jpg",
+        "link": "https://www.rockstargames.com/newswire/article/897442k4k4a939/2x-gta-and-rp-on-project-overthrow-missions"
+      },
+      {
+        "title": "(Coming Soon) 60 Fps Patch, Enable it in settings!",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39ak81277255o9/71ee27202e87c888ad1b5e25b3e131e0da68dd36.jpg",
+        "link": "settings/Patches"
+      },
+      {
+        "title": "Grand Theft Auto VI: Visit the official site",
+        "image": "https://images.ctfassets.net/h1rqp7q66d54/2hkJ1Ze40XQpisz2l5wVsi/64e690224f9134f790d713d79a419111/RockstarStore_2026_Stickers_Group_2.jpg",
+        "link": "https://www.rockstargames.com/VI"
+      },
+      {
+        "title": "Find Out More on the Rockstar Newswire",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/89834o94713o21/b87f7632d4438319162b3655fe2e2a7d14de2205.jpg",
+        "link": "https://www.rockstargames.com/newswire"
+      }
+    ]
+  },
+  {
+    "slug": "rdr2",
+    "name": "Red Dead Redemption 2",
+    "luatools_app_id": 1174180,
+    "icon": "/Resources/Icons/rdr2.png",
+    "logo": "/Resources/Images/RDR2Logo.png",
+    "bg_image": "/Resources/Images/RDR2Background.png",
+    "feed": [
+      {
+        "title": "Find Out More on the Rockstar Newswire",
+        "image": "https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/4e16885cf869849e5d6301c448021d1d.jpg",
+        "link": "https://www.rockstargames.com/newswire"
+      }
+    ]
+  },
+  {
+    "slug": "gta-trilogy",
+    "name": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+    "icon": "/Resources/Icons/gta-trilogy.png",
+    "logo": "/Resources/Images/GTATrilogyLogo.png",
+    "bg_image": "/Resources/Images/GTATrilogyBackground.png",
+    "feed": [
+      {
+        "title": "Grand Theft Auto Trilogy Now Available on Netflix, Ios and Android",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/8978k883335o83/44712e0c873968935423a37384cf93e0aeb14042.jpg",
+        "link": "https://www.rockstargames.com/newswire/article/4kaa7414o5k979/grand-theft-auto-the-trilogy-the-definitive-edition-coming-november-11?domain-check-failed=www.gta3.jp"
+      }
+    ]
+  },
+  {
+    "slug": "gta-v",
+    "name": "Grand Theft Auto V",
+    "luatools_app_id": 3240220,
+    "icon": "/Resources/Icons/gta-v.png",
+    "logo": "/Resources/Images/GTAVLogo.png",
+    "bg_image": "/Resources/Images/GTAVBackground.png",
+    "feed": [
+      {
+        "title": "2X GTA$ and RP on Project Overthrow Missions",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/897442k4k4a939/16ed2ee6ace215a1327c402257030532f0c0bc2b.jpg",
+        "link": "https://www.rockstargames.com/newswire/article/897442k4k4a939/2x-gta-and-rp-on-project-overthrow-missions"
+      },
+      {
+        "title": "Get the Galaxy Livery for the Mammoth Avenger",
+        "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/897442k4k4a939/48341d4bbdc2334fd68012a94c7be41267e795ad.jpg",
+        "link": "https://www.rockstargames.com/newswire/article/897442k4k4a939/2x-gta-and-rp-on-project-overthrow-missions"
+      },
+      {
+        "title": "Grand Theft Auto V: Visit the official site",
+        "image": "https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/buddyiconsconavatars/v_starlet_256x256.jpg",
+        "link": "https://www.rockstargames.com/gta-v"
+      },
+      {
+        "title": "Find Out More on the Rockstar Newswire",
+        "image": "https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/gtav_logo_2560x1600.jpg",
+        "link": "https://www.rockstargames.com/newswire"
+      }
+    ]
+  },
+  {
+    "slug": "gta-iv",
+    "name": "Grand Theft Auto IV",
+    "luatools_app_id": 12210,
+    "icon": "/Resources/Icons/gta-iv.png",
+    "logo": "/Resources/Images/GTAIVLogo.png",
+    "bg_image": "/Resources/Images/GTAIVBackground.png",
+    "feed": [
+      {
+        "title": "Grand Theft Auto IV: Visit the official site",
+        "image": "https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/gtaiv_outdoor-lollipop_2560x1600.jpg",
+        "link": "https://www.rockstargames.com/games/IV"
+      }
+    ]
+  }
+]

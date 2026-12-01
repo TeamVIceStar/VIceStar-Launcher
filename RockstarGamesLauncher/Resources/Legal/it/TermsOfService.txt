@@ -1,0 +1,37 @@
+ViceStar — TERMS OF SERVICE
+Data di entrata in vigore: 26 novembre 2026
+Operatore: ViceStarTeam
+Contatto: GitHub Issues for the ViceStar project repository
+
+1. Informazioni su questi termini
+I presenti Termini di servizio si applicano al tuo utilizzo di ViceStar (il "Launcher"), gestito da ViceStarTeam ("noi", "ci" o "nostro"). Utilizzando il Launcher, accetti questi Termini. Se non sei d'accordo, non utilizzare il Launcher.
+
+2. Cosa fa il Launcher
+ViceStar è un front-end indipendente per individuare e avviare i file di gioco già presenti sul tuo dispositivo. Può anche richiedere pacchetti Lua della community tramite LuaTools e gestire tali pacchetti nella cartella Steam selezionata. ViceStar non vende, ospita o concede in licenza un gioco né fornisce un'installazione completa del gioco.
+
+3. Progetto indipendente; nessuna affiliazione Rockstar
+ViceStar non è affiliato, approvato, sponsorizzato o autorizzato da Rockstar Games, Inc., Take-Two Interactive Software, Inc., Valve, Epic Games o qualsiasi editore o negozio di giochi. Grand Theft Auto, Red Dead Redemption, Rockstar Games, i relativi loghi, personaggi, grafica e altri marchi appartengono ai rispettivi proprietari. Nomi e riferimenti visivi vengono utilizzati solo per identificare i titoli supportati. La loro comparsa non implica sponsorizzazione o approvazione.
+
+4. Nessun codice di gioco, distribuzione di file o elusione dell'accesso
+ViceStar non contiene codice sorgente o codice eseguibile del gioco tratto da Grand Theft Auto, Red Dead Redemption o altri giochi Rockstar. Su richiesta dell'utente, la sua integrazione LuaTools può scaricare pacchetti Lua della comunità e metadati manifest; non fornisce file di gioco completi né garantisce la proprietà del gioco o i diritti di accesso. ViceStar è destinato alla gestione delle modifiche della comunità e all'avvio degli eseguibili del gioco locale. Gli utenti rimangono responsabili del rispetto del gioco, della piattaforma, del servizio e dei requisiti legali applicabili.
+
+5. I tuoi giochi e le copie locali
+Il Launcher può essere utilizzato come front-end per l'installazione locale o la copia di backup di un utente, anche in configurazioni di compatibilità come Steam Deck o macOS dove supportato. Il Launcher non determina se effettuare, conservare, trasferire o eseguire un backup o un "dump" sia legale o consentito da un gioco, negozio, piattaforma o licenza. Sei responsabile di ottenere giochi da fonti autorizzate e di garantire che le tue copie, backup, dispositivi, strumenti di compatibilità e utilizzo siano conformi alla legge applicabile e a tutti i termini di gioco, piattaforma e negozio applicabili. Il Launcher non concede diritti su alcun gioco e non ne autorizza una copia altrimenti non autorizzata.
+
+6. Uso accettabile
+Non è possibile utilizzare il Launcher per violare i diritti di proprietà intellettuale, aggirare le protezioni tecniche, accedere a giochi o servizi senza autorizzazione, interrompere il gioco online o violare la legge applicabile o i termini di terze parti. Non utilizzare il Launcher con copie di giochi non autorizzate o per interferire con multiplayer, anti-cheat o altri servizi protetti.
+
+7. Servizi e software di terze parti
+ViceStar può visualizzare immagini di notizie remote, visualizzare un'immagine del profilo in bundle o selezionata localmente, aprire collegamenti a siti di terze parti e connettersi a LuaTools per l'accesso all'account e le richieste di pacchetti della community. Tali servizi e qualsiasi gioco, vetrina, sistema operativo, livello di compatibilità o altro software utilizzato sono regolati dai rispettivi termini e informative sulla privacy. Non controlliamo né approviamo servizi di terze parti.
+
+8. Modifiche, sospensione e disponibilità
+Potremo aggiornare, sospendere o interrompere il Launcher o i presenti Termini. L'uso continuato dopo che i Termini aggiornati sono stati resi disponibili significa che li accetti nella misura consentita dalla legge. Il Launcher viene fornito senza promessa di disponibilità ininterrotta o compatibilità con qualsiasi titolo, dispositivo o aggiornamento futuro particolare.
+
+9. Esclusione di responsabilità e responsabilità
+Nella misura massima consentita dalla legge applicabile, il Launcher viene fornito “così com'è” e “come disponibile”, senza garanzie di alcun tipo. Nella misura massima consentita dalla legge, ViceStarTeam non sarà responsabile per danni indiretti, incidentali, speciali, consequenziali, esemplari o punitivi, perdita di dati o perdita di accesso derivanti dall'uso del Launcher. Niente in questi Termini esclude diritti o responsabilità che non possono essere legalmente esclusi. I tuoi diritti legali rimangono inalterati.
+
+10. Legge applicabile e contatti
+Domande o avvisi legali possono essere inviati tramite GitHub Issues for the ViceStar project repository. Niente nei presenti Termini limita i diritti obbligatori previsti dalle leggi a te applicabili.
+
+AVVISO
+Questo documento è una bozza per ViceStar, non una consulenza legale e non una garanzia contro reclami. Chiedere a un consulente qualificato di esaminarlo prima della distribuzione. Una clausola di esclusione della responsabilità non prevale sui diritti di un'altra parte, sulle licenze di gioco, sui termini della piattaforma o sulla legge applicabile.

@@ -1,0 +1,44 @@
+﻿{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "x64-Release",
+      "displayName": "x64 Release (Only)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VICESTAR_CLANG_TIDY": "REQUIRED"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      }
+    },
+    {
+      "name": "x64-Release-Baseline",
+      "displayName": "x64 Release (warnings visible, not fatal) — one-time cleanup",
+      "description": "Same build as x64-Release but with VICESTAR_WARNINGS_AS_ERRORS=OFF: use it ONCE to see the whole /W4 backlog in a single pass, then go back to x64-Release.",
+      "inherits": "x64-Release",
+      "binaryDir": "${sourceDir}/out/build/x64-Release",
+      "cacheVariables": {
+        "VICESTAR_WARNINGS_AS_ERRORS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-Release",
+      "configurePreset": "x64-Release"
+    },
+    {
+      "name": "x64-Release-Baseline",
+      "configurePreset": "x64-Release-Baseline"
+    }
+  ]
+}

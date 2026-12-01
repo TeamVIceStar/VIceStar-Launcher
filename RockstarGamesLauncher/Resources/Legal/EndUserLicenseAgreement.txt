@@ -1,0 +1,37 @@
+ViceStar — END USER LICENSE AGREEMENT
+Effective date: November 26, 2026
+Licensor: ViceStarTeam
+Contact: GitHub Issues for the ViceStar project repository
+
+1. Agreement
+This End User License Agreement (“Agreement”) governs the ViceStar application and its accompanying documentation (the “Launcher Software”), provided by ViceStarTeam (“Licensor,” “we,” “us,” or “our”). By installing or using the Launcher Software, you agree to this Agreement. If you do not agree, do not install or use it.
+
+2. License to the Launcher Software
+Subject to this Agreement, Licensor grants you a limited, personal, non-exclusive, non-transferable, revocable license to install and use the Launcher Software for its intended purpose. This license covers only the Launcher Software. It does not grant any license or ownership right in a game, game file, account, service, brand, or other third-party material.
+
+3. Intended function and independent status
+ViceStar is an independent front end that can locate and start local game executables selected or detected on your device. It can also request and manage community Lua packages through LuaTools in the Steam folder selected by the user. It is not affiliated with, endorsed by, sponsored by, or authorized by Rockstar Games, Take-Two Interactive, any game publisher, or any storefront.
+
+4. No game code or circumvention
+The Launcher Software contains no source code or game executable code taken from Grand Theft Auto, Red Dead Redemption, or other Rockstar games. At the user’s request, its LuaTools integration may download community Lua packages and manifest metadata; it does not provide complete game installations or grant game ownership or access rights. Users are responsible for using community packages and local game copies in accordance with applicable law and third-party terms.
+
+5. Your copies and third-party agreements
+You are responsible for obtaining and using game copies in compliance with applicable law and the relevant publisher, storefront, platform, and game terms. This may include local installations or backups in compatibility setups such as Steam Deck or macOS where supported, but this Agreement does not determine whether making or using a “dump” or backup is lawful or licensed. The Launcher Software gives you no right to copy, run, modify, or access a game or online service. Third-party software and services remain subject to their own licenses and terms.
+
+6. Restrictions
+You may not use the Launcher Software to circumvent a technical protection measure; gain unauthorized access; distribute, host, or facilitate access to unauthorized game files; interfere with online or multiplayer services; violate third-party rights or terms; or violate applicable law. You may not remove notices from the Launcher Software or misrepresent it as official Rockstar or publisher software.
+
+7. Ownership and third-party materials
+Licensor and its licensors retain all rights in the Launcher Software except for the limited license above. Third-party libraries are governed by their own licenses, listed in Third-Party Licenses. Game names, logos, artwork, and other marks belong to their respective owners. Their inclusion does not transfer ownership or imply endorsement.
+
+8. Termination
+This license ends automatically if you materially breach this Agreement. You must then stop using and delete copies of the Launcher Software under your control. Sections that by their nature should continue, including ownership, disclaimers, and liability limits, survive termination.
+
+9. Warranty disclaimer and liability limits
+To the maximum extent permitted by law, the Launcher Software is provided “as is” and “as available,” without express or implied warranties, including merchantability, fitness for a particular purpose, title, and non-infringement. To the maximum extent permitted by law, Licensor is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or loss of data, profits, or access arising from use of the Launcher Software. Nothing here limits rights or liability that cannot legally be limited.
+
+10. Governing law and contact
+Questions about this Agreement may be sent through GitHub Issues for the ViceStar project repository. Nothing in this Agreement limits mandatory rights provided by the laws that apply to you.
+
+NOTICE
+This document is a draft for ViceStar, not legal advice and not a guarantee against claims. Have qualified counsel review it before distribution. It does not replace or modify any game, platform, or storefront license.

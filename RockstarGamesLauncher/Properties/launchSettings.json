@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "ViceStar (Developer Log)": {
+      "commandName": "Project",
+      "commandLineArgs": "~dev"
+    },
+    "ViceStar": {
+      "commandName": "Project"
+    }
+  }
+}

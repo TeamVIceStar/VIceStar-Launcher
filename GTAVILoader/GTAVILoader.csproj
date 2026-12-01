@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <AssemblyName>GrandTheftAutoVI_Loader</AssemblyName>
+    <RootNamespace>GTAVILoader</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="icon.ico" Condition="Exists('icon.ico')" />
+    <Resource Include="bg.jpg" Condition="Exists('bg.jpg')" />
+    <Resource Include="logo.png" Condition="Exists('logo.png')" />
+    <Content Include="icon.ico;bg.jpg;logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

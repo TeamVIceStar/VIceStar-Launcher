@@ -1,0 +1,529 @@
+﻿#include "pch.h"
+#include "scripting/DirWatch.h"
+
+#include <algorithm>
+#include <atomic>
+#include <cctype>
+#include <charconv>
+#include <cstdint>
+#include <cstring>
+#include <filesystem>
+#include <map>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <system_error>
+#include <thread>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+#include "core/ViceStarCoreState.h"
+#include "core/AppManifestOwner.h"
+#include "core/Constants.h"
+#include "core/Logger.h"
+#include "diagnostics/StatusWriter.h"
+#include "hooks/ipc/PipeWatch.h"
+#include "hooks/license/LicenseManager.h"
+#include "hooks/steamui/AppOverviewHooks.h"
+#include "hooks/steamui/AppOverviewPolicy.h"
+#include "hooks/steamui/AppRecheckPolicy.h"
+#include "hooks/wire/ManifestRestore.h"
+#include "hooks/wire/ProductInfoRequest.h"
+#include "scripting/LuaData.h"
+#include "scripting/ScriptEngine.h"
+#include "utils/Paths.h"
+#include "utils/SmartIdLog.h"
+#include "utils/Strings.h"
+#include "utils/WinFile.h"
+
+namespace fs = std::filesystem;
+
+namespace vs::dirwatch {
+namespace {
+
+constexpr const char* kModule = "DirWatch";
+// Sizing lives in core/Constants.h (single tunable file); aliases keep call
+// sites short without re-declaring values.
+constexpr DWORD kBufferBytes = constants::kDirWatchBufferBytes;
+constexpr DWORD kDebounceMs = constants::kDirWatchDebounceMs;
+
+// Module-owned lifecycle service. This is intentionally not in ViceStarCoreState:
+// it is the private thread/control block for the directory watcher. Lua data
+// mutated by the watcher lives in g_state.lua and is protected by LuaData.
+struct WatcherService {
+    std::atomic<bool> running{false};
+    std::thread thread;
+    std::vector<std::string> luaDirs;
+    std::vector<std::string> acfDirs;
+};
+WatcherService s_watch;
+
+std::string WideToUtf8(std::wstring_view w) {
+    if (w.empty())
+        return {};
+    int needed = WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()), nullptr, 0, nullptr, nullptr);
+    if (needed <= 0)
+        return {};
+    std::string out(static_cast<std::size_t>(needed), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()), out.data(), needed, nullptr, nullptr);
+    return out;
+}
+
+bool IsLuaPath(const fs::path& path) { return paths::HasExtension(path, ".lua"); }
+
+bool IsAppManifestPath(const fs::path& path) {
+    if (!paths::HasExtension(path, ".acf"))
+        return false;
+    std::string stem = path.stem().string();
+    constexpr std::string_view prefix = "appmanifest_";
+    if (stem.size() <= prefix.size())
+        return false;
+    for (std::size_t i = 0; i < prefix.size(); ++i) {
+        const char actual = static_cast<char>(std::tolower(static_cast<unsigned char>(stem[i])));
+        if (actual != prefix[i])
+            return false;
+    }
+    for (std::size_t i = prefix.size(); i < stem.size(); ++i) {
+        if (stem[i] < '0' || stem[i] > '9')
+            return false;
+    }
+    return true;
+}
+
+std::optional<std::uint32_t> AppIdFromManifestPath(const fs::path& path) {
+    if (!IsAppManifestPath(path))
+        return std::nullopt;
+    const std::string stem = path.stem().string();
+    constexpr std::size_t prefixLength = sizeof("appmanifest_") - 1;
+    std::uint32_t appId = 0;
+    const char* begin = stem.data() + prefixLength;
+    const char* end = stem.data() + stem.size();
+    const auto result = std::from_chars(begin, end, appId);
+    if (result.ec != std::errc{} || result.ptr != end || appId == 0)
+        return std::nullopt;
+    return appId;
+}
+
+// Native path in, UTF-8 narrow out (path::string would decode via the ANSI
+// codepage). All watch bookkeeping (knownFiles, change maps) is UTF-8;
+// winfile::ToPath converts back at each filesystem boundary.
+std::string NormalizedPath(const fs::path& path) {
+    return vs::strings::Narrow(path.lexically_normal().make_preferred().wstring());
+}
+
+struct Slot {
+    std::string path;
+    bool acfOnly = false;
+    HANDLE dir = INVALID_HANDLE_VALUE;
+    HANDLE event = nullptr;
+    OVERLAPPED ov{};
+    std::vector<std::uint8_t> buffer = std::vector<std::uint8_t>(kBufferBytes);
+    std::unordered_set<std::string> knownFiles;
+
+    bool Open() {
+        event = CreateEventA(nullptr, FALSE, FALSE, nullptr);
+        if (!event)
+            return false;
+        ov = {};
+        ov.hEvent = event;
+        // UTF-8 in, *W at the boundary (Slot::path is UTF-8 narrow).
+        const std::wstring wide = vs::strings::Widen(path);
+        if (wide.empty())
+            return false;
+        dir = CreateFileW(wide.c_str(), FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                          nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OVERLAPPED, nullptr);
+        if (dir == INVALID_HANDLE_VALUE) {
+            CloseHandle(event);
+            event = nullptr;
+            return false;
+        }
+        return Arm();
+    }
+
+    bool Arm() {
+        DWORD n = 0;
+        BOOL ok = ReadDirectoryChangesW(dir, buffer.data(), kBufferBytes, FALSE,
+                                        FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE, &n, &ov, nullptr);
+        return ok || GetLastError() == ERROR_IO_PENDING;
+    }
+
+    bool AcceptName(const fs::path& name) const { return acfOnly ? IsAppManifestPath(name) : IsLuaPath(name); }
+
+    bool Harvest(std::unordered_map<std::string, DWORD>& acc, std::vector<std::string>& order, bool& overflowed) {
+        overflowed = false;
+        DWORD n = 0;
+        if (!GetOverlappedResult(dir, &ov, &n, FALSE)) {
+            // Pending I/O is idle, not overflow: the directory simply had no
+            // changes since Arm. Re-arming here would cancel the in-flight
+            // notification and spin FullRescan on every quiet poll.
+            if (GetLastError() == ERROR_IO_INCOMPLETE)
+                return true;
+            overflowed = true;
+            Arm();
+            return true;
+        }
+        if (n == 0) {
+            overflowed = true;
+            Arm();
+            return true;
+        }
+        // Strict walk: every record must fit in the n bytes returned, offsets
+        // must stay inside the buffer, and the name length must be sane.
+        // Anything else is treated as overflow (FullRescan) rather than
+        // trusting a corrupt notification. memcpy-out avoids unaligned reads:
+        // the vector storage is only 1-byte aligned.
+        const std::uint8_t* const base = buffer.data();
+        const std::uint8_t* const end = base + n;
+        std::uint32_t offset = 0;
+        while (offset < n) {
+            if (n - offset < sizeof(FILE_NOTIFY_INFORMATION)) {
+                overflowed = true;
+                break;
+            }
+            DWORD action = 0, nextOffset = 0, nameLen = 0;
+            std::memcpy(&action, base + offset + offsetof(FILE_NOTIFY_INFORMATION, Action), sizeof(action));
+            std::memcpy(&nextOffset, base + offset + offsetof(FILE_NOTIFY_INFORMATION, NextEntryOffset),
+                        sizeof(nextOffset));
+            std::memcpy(&nameLen, base + offset + offsetof(FILE_NOTIFY_INFORMATION, FileNameLength), sizeof(nameLen));
+            const std::uint8_t* namePtr = base + offset + offsetof(FILE_NOTIFY_INFORMATION, FileName);
+            if (nameLen % sizeof(wchar_t) != 0 || namePtr + nameLen > end) {
+                overflowed = true;
+                break;
+            }
+            // nextOffset is relative to the current record: it must advance
+            // and stay inside the returned bytes (overflow-safe comparison).
+            if (nextOffset != 0 && (nextOffset % sizeof(DWORD) != 0 || nextOffset >= n - offset)) {
+                overflowed = true;
+                break;
+            }
+            if (action == FILE_ACTION_ADDED || action == FILE_ACTION_MODIFIED || action == FILE_ACTION_REMOVED ||
+                action == FILE_ACTION_RENAMED_NEW_NAME || action == FILE_ACTION_RENAMED_OLD_NAME) {
+                std::wstring_view wname(reinterpret_cast<const wchar_t*>(namePtr), nameLen / sizeof(wchar_t));
+                const std::string name = WideToUtf8(wname);
+                if (name.empty()) {
+                    AC_LOG_WARN(kModule, "Could not convert changed filename to UTF-8.");
+                } else if (AcceptName(winfile::ToPath(name))) {
+                    // Relative notification names may include subdirectories
+                    // (recursive Lua watch): join, never strip to filename.
+                    const std::string full = NormalizedPath(winfile::ToPath(path) / winfile::ToPath(name));
+                    if (!acc.count(full))
+                        order.push_back(full);
+                    acc[full] = action;
+                    if (action == FILE_ACTION_REMOVED || action == FILE_ACTION_RENAMED_OLD_NAME) {
+                        knownFiles.erase(full);
+                    } else {
+                        knownFiles.insert(full);
+                    }
+                }
+            }
+            if (nextOffset == 0)
+                break;
+            offset += nextOffset;
+        }
+        if (overflowed)
+            AC_LOG_WARN(kModule, "Notification bounds check failed; falling back to full rescan.");
+        return Arm();
+    }
+
+    void Close() {
+        if (dir != INVALID_HANDLE_VALUE) {
+            CloseHandle(dir);
+            dir = INVALID_HANDLE_VALUE;
+        }
+        if (event) {
+            CloseHandle(event);
+            event = nullptr;
+        }
+    }
+};
+
+std::unordered_set<std::string> EnumerateWatchedFiles(const Slot& slot) {
+    std::unordered_set<std::string> out;
+    std::error_code ec;
+    if (slot.acfOnly) {
+        for (const auto& entry : fs::directory_iterator(winfile::ToPath(slot.path), ec)) {
+            if (ec)
+                break;
+            if (entry.is_regular_file(ec) && !ec && IsAppManifestPath(entry.path())) {
+                out.insert(NormalizedPath(entry.path()));
+            }
+        }
+    } else {
+        for (const auto& entry : fs::recursive_directory_iterator(winfile::ToPath(slot.path), ec)) {
+            if (ec)
+                break;
+            if (entry.is_regular_file(ec) && !ec && IsLuaPath(entry.path())) {
+                out.insert(NormalizedPath(entry.path()));
+            }
+        }
+    }
+    return out;
+}
+
+void FullRescan(Slot& slot, std::unordered_map<std::string, DWORD>& acc, std::vector<std::string>& order) {
+    AC_LOG_WARN(kModule, "Buffer overflow in '%s'; performing full rescan.", slot.path.c_str());
+    diag::Record("dirwatch_overflow", slot.path);
+
+    const std::unordered_set<std::string> current = EnumerateWatchedFiles(slot);
+    for (const std::string& path : current) {
+        if (!acc.count(path))
+            order.push_back(path);
+        acc[path] = FILE_ACTION_ADDED;
+    }
+    for (const std::string& oldPath : slot.knownFiles) {
+        if (!current.count(oldPath)) {
+            if (!acc.count(oldPath))
+                order.push_back(oldPath);
+            acc[oldPath] = FILE_ACTION_REMOVED;
+        }
+    }
+    slot.knownFiles = current;
+}
+
+// ---- Pin diff around a Lua reload ------------------------------------------
+// A version apply rewrites the Lua and nothing else, and the client may keep
+// the plan it built before the reload: an app whose pins moved keeps showing the
+// build it already has until its own thread is asked to look again. These
+// helpers turn the file's two snapshots into the per-app before/after the policy
+// compares.
+
+using PinSnapshot = std::map<steam::AppId, std::vector<luadata::PinnedDepot>>;
+
+hooks::steamui::policy::PinSet ToPinSet(const std::vector<luadata::PinnedDepot>& pins) {
+    hooks::steamui::policy::PinSet rows;
+    rows.reserve(pins.size());
+    for (const auto& pin : pins)
+        rows.push_back({pin.depot, pin.gid});
+    return rows;
+}
+
+// Both directions of the union are changes. A root the file stopped advertising
+// lives only in `before` (a removed .lua reports every app it used to pin), and
+// one it started advertising lives only in `after`; an empty side is a real
+// snapshot, not "no information", so the policy sees a full pin removal. An app
+// only in `after` was not configured before the reload, which the policy needs
+// even when the file pins nothing.
+void AppendPinChanges(const PinSnapshot& before, const PinSnapshot& after,
+                      std::vector<hooks::steamui::policy::PinChange>& changes) {
+    for (const auto& [app, pins] : before) {
+        const auto afterIt = after.find(app);
+        changes.push_back({app, ToPinSet(pins),
+                           afterIt != after.end() ? ToPinSet(afterIt->second) : hooks::steamui::policy::PinSet{},
+                           true});
+    }
+    for (const auto& [app, pins] : after) {
+        if (!before.count(app))
+            changes.push_back({app, {}, ToPinSet(pins), false});
+    }
+}
+
+void ApplyChanges(const std::unordered_map<std::string, DWORD>& acc, const std::vector<std::string>& order) {
+    if (order.empty())
+        return;
+    AC_LOG_INFO(kModule, "Processing %zu watched change(s).", order.size());
+
+    // A build without the recheck pair never pays for the snapshots: the diff
+    // exists only to feed it.
+    const bool recheckPins = hooks::steamui::AppRecheckSupported();
+    std::vector<hooks::steamui::policy::PinChange> pinChanges;
+
+    bool luaChanged = false;
+    bool manifestChanged = false;
+    std::vector<std::uint32_t> removedApps;
+    // Library roots a removed `.lua` used to advertise. Filtered after the whole
+    // batch, because a rename or an atomic replace re-adds the file in the same
+    // batch and that root must not be retired.
+    std::vector<steam::AppId> removalRoots;
+    for (const std::string& path : order) {
+        const DWORD action = acc.at(path);
+        if (IsAppManifestPath(fs::path(path))) {
+            if (action == FILE_ACTION_REMOVED || action == FILE_ACTION_RENAMED_OLD_NAME) {
+                if (const auto appId = AppIdFromManifestPath(fs::path(path))) {
+                    removedApps.push_back(*appId);
+                }
+            } else {
+                manifestChanged = true;
+            }
+            continue;
+        }
+
+        luaChanged = true;
+        // Snapshots are copies taken under the Lua shared lock: no reference may
+        // survive into the parse, which unloads and re-records this file's
+        // contributions under the unique lock.
+        //
+        // Taken even without the recheck pair: a retirement needs the roots of a
+        // removed file, and its set survives a late hook install.
+        const PinSnapshot beforePins = luadata::PinsByLibraryAppForFile(path);
+        const bool removed = action == FILE_ACTION_REMOVED || action == FILE_ACTION_RENAMED_OLD_NAME;
+        if (removed) {
+            for (const auto& entry : beforePins)
+                removalRoots.push_back(entry.first);
+            script::UnloadFile(path);
+        } else {
+            script::ParseFile(path);
+        }
+        if (recheckPins)
+            AppendPinChanges(beforePins, luadata::PinsByLibraryAppForFile(path), pinChanges);
+    }
+
+    if (luaChanged) {
+        diag::Record("lua_hot_reload", std::to_string(order.size()) + " change(s)");
+        hooks::LicenseManager::NotifyLicenseChanged();
+        // A new .lua app needs its AppInfo before Steam lists it; the queue is
+        // one-shot per app, so a reload does not repeat the request.
+        hooks::productinfo::RequestAll(luadata::LibraryAppIds());
+        // A root taken away by this batch and named by no script any more is
+        // retired: the card fill takes back the owned bit ViceStar wrote, and the
+        // removal is visible without a restart. The configured snapshot is
+        // global and taken now, so a root the same batch re-added survives.
+        std::vector<steam::AppId> retiredRoots;
+        if (!removalRoots.empty()) {
+            const std::vector<steam::AppId> configured = luadata::AllDepotIds();
+            const std::unordered_set<steam::AppId> configuredAfter(configured.begin(), configured.end());
+            retiredRoots = hooks::steamui::policy::RetiredRoots(removalRoots, configuredAfter);
+            if (!retiredRoots.empty())
+                hooks::steamui::RequestAppRetirement(retiredRoots);
+        }
+        // After the license pass, so the client sees the new ownership answer
+        // together with the new intent. A reload that changed nothing must not
+        // refresh a card, but a retired root is a change even when it pinned
+        // nothing: its card only leaves when the client rebuilds it.
+        if (recheckPins) {
+            const std::vector<steam::AppId> rechecks = hooks::steamui::policy::SelectRecheck(pinChanges, retiredRoots);
+            if (!rechecks.empty()) {
+                hooks::steamui::RequestAppRecheck(rechecks);
+                AC_LOG_INFO(kModule, "Recheck requested for %zu app(s) after the Lua reload.", rechecks.size());
+            }
+        }
+        logutil::ResetAllIdLogSessions();
+        log::ResetDedup();
+        pipewatch::ResetSessionTracking();
+        status::Write();
+        AC_LOG_INFO(kModule, "Lua hot-reload refresh complete.");
+    }
+
+    std::sort(removedApps.begin(), removedApps.end());
+    removedApps.erase(std::unique(removedApps.begin(), removedApps.end()), removedApps.end());
+    for (const std::uint32_t appId : removedApps) {
+        AC_LOG_INFO(kModule, "Detected removal of Steam appmanifest_%u.acf; restoring backed-up manifests.", appId);
+        hooks::ManifestRestore::RestoreMissingManifestsForApp(appId);
+    }
+
+    // Steam rewrites AppState.LastOwner whenever it writes app state (install,
+    // update, validate) with the account that is active at that moment. Re-apply
+    // the owner policy after any manifest write so another account's session
+    // cannot leave the "From the library of <account>" banner behind.
+    // Idempotent: when the recorded owner already matches the policy, the pass
+    // writes nothing and this does not loop.
+    if (manifestChanged)
+        vs::appmanifest::RequestOwnerApply();
+}
+
+void Run() {
+    AC_LOG_INFO(kModule, "Configuration polling active (1 s); invalid edits retain last good settings.");
+    std::vector<Slot> slots;
+    slots.reserve(s_watch.luaDirs.size() + s_watch.acfDirs.size());
+    for (const std::string& dir : s_watch.luaDirs)
+        slots.push_back(Slot{dir, false});
+    for (const std::string& dir : s_watch.acfDirs)
+        slots.push_back(Slot{dir, true});
+
+    std::vector<HANDLE> events;
+    std::vector<std::size_t> eventSlots;
+    for (std::size_t i = 0; i < slots.size(); ++i) {
+        if (slots[i].Open()) {
+            slots[i].knownFiles = EnumerateWatchedFiles(slots[i]);
+            events.push_back(slots[i].event);
+            eventSlots.push_back(i);
+            AC_LOG_INFO(kModule, "Watching '%s' (%s).", slots[i].path.c_str(),
+                        slots[i].acfOnly ? "Steam app manifests" : "Lua files");
+        }
+    }
+    if (events.empty()) {
+        AC_LOG_WARN(kModule, "No directories could be watched; configuration polling remains active.");
+    }
+
+    // Win32 caps the wait at MAXIMUM_WAIT_OBJECTS handles.
+    const DWORD count = static_cast<DWORD>(std::min<std::size_t>(events.size(), MAXIMUM_WAIT_OBJECTS));
+
+    while (s_watch.running.load() && !g_state.shuttingDown.load()) {
+        const auto previousSettings = Settings::Snapshot();
+        Settings::ReloadIfModified(g_state.configPath);
+        if (Settings::Snapshot() != previousSettings)
+            status::Write();
+        if (count == 0) {
+            Sleep(1000);
+            continue;
+        }
+        const DWORD wr = WaitForMultipleObjects(count, events.data(), FALSE, 1000);
+        if (!s_watch.running.load())
+            break;
+        if (wr < WAIT_OBJECT_0 || wr >= WAIT_OBJECT_0 + count)
+            continue;
+
+        std::unordered_map<std::string, DWORD> acc;
+        std::vector<std::string> order;
+        bool overflowed = false;
+        Slot& first = slots[eventSlots[wr - WAIT_OBJECT_0]];
+        first.Harvest(acc, order, overflowed);
+        if (overflowed)
+            FullRescan(first, acc, order);
+
+        // Debounce: keep draining until a quiet window elapses.
+        const auto debounceDeadline = GetTickCount64() + 1000;
+        while (s_watch.running.load() && !g_state.shuttingDown.load() && GetTickCount64() < debounceDeadline) {
+            const DWORD dr = WaitForMultipleObjects(count, events.data(), FALSE, kDebounceMs);
+            if (!s_watch.running.load() || dr < WAIT_OBJECT_0 || dr >= WAIT_OBJECT_0 + count)
+                break;
+            bool ovf = false;
+            Slot& next = slots[eventSlots[dr - WAIT_OBJECT_0]];
+            next.Harvest(acc, order, ovf);
+            if (ovf)
+                FullRescan(next, acc, order);
+        }
+        ApplyChanges(acc, order);
+    }
+
+    for (auto& slot : slots)
+        slot.Close();
+    AC_LOG_INFO(kModule, "Stopped.");
+}
+
+std::string NormalizeDirectory(const std::string& directory) {
+    try {
+        return fs::path(directory).lexically_normal().make_preferred().string();
+    } catch (...) {
+        return directory;
+    }
+}
+
+} // namespace
+
+void Start(const std::vector<std::string>& directories) { Start(directories, {}); }
+
+void Start(const std::vector<std::string>& directories, const std::vector<std::string>& acfDirectories) {
+    if (s_watch.running.exchange(true)) {
+        AC_LOG_WARN(kModule, "Already running.");
+        return;
+    }
+    s_watch.luaDirs.clear();
+    s_watch.acfDirs.clear();
+    for (const std::string& directory : directories) {
+        s_watch.luaDirs.push_back(NormalizeDirectory(directory));
+    }
+    for (const std::string& directory : acfDirectories) {
+        s_watch.acfDirs.push_back(NormalizeDirectory(directory));
+    }
+    s_watch.thread = std::thread(Run);
+}
+
+void Stop() {
+    if (!s_watch.running.exchange(false))
+        return;
+    if (s_watch.thread.joinable())
+        s_watch.thread.join();
+}
+
+} // namespace vs::dirwatch

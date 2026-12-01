@@ -1,0 +1,28 @@
+﻿#pragma once
+
+// ---------------------------------------------------------------------------
+// CreateProcessHooks — pre-entry payload injection for ViceStarOnline games.
+//
+// Hooks kernel32.dll!CreateProcessW and CreateProcessAsUserW so that, when
+// Steam spawns a game process under -vscoreonline, the EOS bridge payload is
+// injected BEFORE the child's entry point runs (via CREATE_SUSPENDED).
+//
+// Pre-entry injection fixes late injection: PipeWatch-triggered injection can
+// arrive after the EOS SDK has already initialised, so the EOS hooks have no
+// effect.  Loading the payload before any game code runs avoids that.
+//
+// The PipeWatch MaybeInject path remains as a safety net for any process that
+// slips past the CreateProcess hooks; PID deduplication in
+// g_state.onlinePayload.injectedPids prevents double injection.
+// ---------------------------------------------------------------------------
+namespace vs::hooks {
+
+// Registers detours on kernel32.dll!CreateProcessW and CreateProcessAsUserW.
+// Safe to call during InstallAllHooks() — the hooks are passive until an
+// ViceStarOnline session publishes the real app via presence::Publish().
+//
+// Uses GetProcAddress directly (not PatternEngine) because these are stable
+// kernel32 exports that never move.
+void RegisterCreateProcessHooks();
+
+} // namespace vs::hooks

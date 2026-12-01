@@ -1,0 +1,82 @@
+<Window x:Class="GTAVILoader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Grand Theft Auto VI"
+        Width="896" Height="504"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF0A0A0A">
+
+  <Grid>
+
+    <!-- Background image (fills window) -->
+    <Image x:Name="BgImage"
+           Stretch="UniformToFill"
+           VerticalAlignment="Stretch"
+           HorizontalAlignment="Stretch"
+           Opacity="0.55"/>
+
+    <!-- Dark vignette overlay -->
+    <Rectangle>
+      <Rectangle.Fill>
+        <RadialGradientBrush Center="0.5,0.5" RadiusX="0.75" RadiusY="0.75">
+          <GradientStop Color="#00000000" Offset="0.3"/>
+          <GradientStop Color="#CC000000" Offset="1"/>
+        </RadialGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+
+    <!-- Bottom bar area -->
+    <Grid VerticalAlignment="Bottom">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="52"/>
+        <RowDefinition Height="5"/>
+      </Grid.RowDefinitions>
+
+      <!-- Bottom content row: logo bottom-left, status bottom-right -->
+      <Grid Grid.Row="0" Margin="16,0,20,0">
+
+        <!-- Logo bottom-left (36px — 30% bigger than the old 28px top-left badge) -->
+        <Image x:Name="IconImage"
+               Width="36" Height="36"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
+
+        <!-- Status text bottom-right -->
+        <StackPanel HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+          <TextBlock x:Name="StatusText"
+                     Text="INITIALIZING ..."
+                     Foreground="White"
+                     FontSize="11"
+                     FontWeight="SemiBold"
+                     FontFamily="Segoe UI"
+                     HorizontalAlignment="Right"/>
+          <TextBlock x:Name="DetailText"
+                     Foreground="#88FFFFFF"
+                     FontSize="10"
+                     FontFamily="Segoe UI"
+                     HorizontalAlignment="Right"/>
+        </StackPanel>
+
+      </Grid>
+
+      <!-- Progress bar track — Vice City gradient: hot pink → magenta → cyan -->
+      <Grid Grid.Row="1" Background="#1AFFFFFF">
+        <Rectangle x:Name="ProgressFill" HorizontalAlignment="Left" Width="0">
+          <Rectangle.Fill>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="#FF3B5DC8" Offset="0"/>
+              <GradientStop Color="#FFED53BF" Offset="0.5"/>
+              <GradientStop Color="#FFFE8E42" Offset="1"/>
+            </LinearGradientBrush>
+          </Rectangle.Fill>
+        </Rectangle>
+      </Grid>
+
+    </Grid>
+
+  </Grid>
+</Window>

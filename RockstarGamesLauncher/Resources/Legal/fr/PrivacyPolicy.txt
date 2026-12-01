@@ -1,0 +1,42 @@
+ViceStar — POLITIQUE DE CONFIDENTIALITÉ
+Date d'entrée en vigueur : 26 novembre 2026
+Opérateur : ViceStarTeam
+Contact pour la confidentialité : GitHub Issues for the ViceStar project repository
+
+1. Portée
+Cet avis décrit les informations traitées par ViceStar (le « lanceur »). Il ne couvre pas Windows, les jeux, les vitrines, LuaTools, les sites Web, les hébergeurs d'images ou autres logiciels et services tiers, qui ont leurs propres pratiques de confidentialité.
+
+2. Informations stockées localement
+Paramètres et langue : Le lanceur stocke vos préférences, y compris la langue d'affichage sélectionnée et les chemins des dossiers de jeu/Steam, dans un fichier de configuration sous votre profil utilisateur Windows. Les fichiers de langue sont lus à partir du dossier Resources\Languages ​​du lanceur. Les paramètres locaux ne sont pas envoyés à l'opérateur du lanceur.
+
+Image de profil : un fichier PNG de profil personnalisé est stocké localement sous votre profil utilisateur Windows. Il n'est pas téléchargé par le lanceur.
+
+Découverte de jeux et surveillance des processus : les analyses de jeux inspectent les dossiers locaux et les enregistrements d'installation de vitrine pris en charge. Lorsque l'option de réduction pendant la lecture est activée, le lanceur vérifie les noms de processus locaux pour les jeux pris en charge. Ces chemins et contrôles de processus sont utilisés localement et ne sont pas envoyés à l'opérateur Launcher.
+
+Démarrage : si activé, le lanceur enregistre son exécutable dans les paramètres de démarrage de l'utilisateur Windows actuel. Vous pouvez désactiver cette option dans les paramètres généraux.
+
+3. Connexion LuaTools et demandes de packages
+Si vous choisissez la connexion Discord, le lanceur ouvre le flux d'authentification LuaTools dans votre navigateur et reçoit le rappel localement. LuaTools/Supabase émet des jetons d'authentification. Le lanceur stocke le jeton de session chiffré avec Windows DPAPI dans votre profil utilisateur afin de pouvoir actualiser la session et authentifier les demandes ultérieures. La déconnexion supprime la session stockée.
+
+Lorsque vous demandez un package Lua, le lanceur envoie l'identifiant du package/jeu correspondant et votre jeton d'authentification au service LuaTools. LuaTools traite la demande selon ses propres pratiques de confidentialité et peut l'associer à votre compte. ViceStar ne calcule ni ne stocke de compteur d'utilisation quotidienne indépendant ; toute limite d'utilisation ou nombre restant doit provenir des réponses du serveur LuaTools. Le lanceur n'envoie pas le chemin du dossier Steam sélectionné dans le cadre de la demande de package.
+
+4. Autres demandes de réseau
+Les cartes d'actualités peuvent charger des images à partir des hôtes d'images tiers configurés. Ces hôtes peuvent recevoir des données de connexion ordinaires telles que votre adresse IP, l'heure de la demande et les en-têtes de demande technique. L'ouverture d'un lien externe envoie des informations à la destination selon ses propres pratiques. Le Launcher ne contrôle pas ces tiers.
+
+5. Rétention et choix
+Les paramètres locaux et l'image de profil restent sur votre appareil jusqu'à ce que vous les modifiiez ou les supprimiez. Vous pouvez changer la langue dans Paramètres > Général, supprimer les chemins enregistrés dans les paramètres Installé ou SecuroServ et vous déconnecter de LuaTools dans les paramètres SecuroServ. La suppression des fichiers de paramètres/session locaux supprime également les préférences ou les données d'authentification stockées localement, mais ne supprimera pas les informations détenues par LuaTools ou d'autres tiers.
+
+6. Enfants et informations sensibles
+Le lanceur n'est pas conçu pour collecter des informations personnelles directement auprès des enfants. Les services de connexion au compte et de forfait sont fournis par LuaTools ; consultez ses conditions et son avis de confidentialité avant de les utiliser.
+
+7. Sécurité et modifications
+Le lanceur utilise Windows DPAPI pour protéger sa session LuaTools enregistrée pour l'utilisateur Windows actuel. Aucune méthode de stockage ou de transmission n’est totalement sécurisée. Cet avis peut être révisé lorsque le comportement du lanceur change ; la date d'entrée en vigueur identifie la version affichée.
+
+8. Contenu lié à l'indépendance et à Rockstar
+ViceStar est indépendant et n'est pas affilié, approuvé, sponsorisé ou autorisé par Rockstar Games ou Take-Two Interactive. Le lanceur ne contient aucun code source ni code exécutable de jeu des jeux Rockstar. Il ne contourne pas les DRM, l'authentification, les contrôles d'accès ou l'anti-triche, et ne distribue pas de fichiers de jeu complets pour obtenir un accès non autorisé. Son intégration LuaTools peut demander des packages Lua communautaires et des métadonnées manifestes. Les noms de jeux, illustrations, logos et marques commerciales restent la propriété de leurs propriétaires respectifs ; leur affichage n’implique pas d’approbation.
+
+9. Contacter
+Les questions ou demandes de confidentialité peuvent être envoyées via GitHub Issues for the ViceStar project repository. Opérateur : ViceStarTeam.
+
+AVIS
+Ce document est une ébauche pour ViceStar, pas un conseil juridique et pas une garantie contre les réclamations. Demandez à un avocat qualifié de l'examiner avant la distribution, en particulier pour les juridictions prévues et les services tiers utilisés par le lanceur.

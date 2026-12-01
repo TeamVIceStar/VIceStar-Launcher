@@ -1,0 +1,37 @@
+ViceStar — ACUERDO DE LICENCIA DE USUARIO FINAL
+Fecha de vigencia: 26 de noviembre de 2026
+Licenciante: ViceStarTeam
+Contacto: GitHub Issues for the ViceStar project repository
+
+1. Acuerdo
+Este Acuerdo de licencia de usuario final ("Acuerdo") rige la aplicación ViceStar y la documentación que la acompaña (el "Software de inicio"), proporcionada por ViceStarTeam ("Licenciante", "nosotros", "nos" o "nuestro"). Al instalar o utilizar el software Launcher, usted acepta este Acuerdo. Si no está de acuerdo, no lo instale ni lo utilice.
+
+2. Licencia para el software de inicio
+Sujeto a este Acuerdo, el Licenciante le otorga una licencia limitada, personal, no exclusiva, intransferible y revocable para instalar y utilizar el Software de inicio para el fin previsto. Esta licencia cubre únicamente el software Launcher. No otorga ninguna licencia o derecho de propiedad sobre un juego, archivo de juego, cuenta, servicio, marca u otro material de terceros.
+
+3. Función prevista y estatus independiente
+ViceStar es una interfaz independiente que puede localizar e iniciar ejecutables de juegos locales seleccionados o detectados en su dispositivo. También puede solicitar y administrar paquetes Lua comunitarios a través de LuaTools en la carpeta Steam seleccionada por el usuario. No está afiliado, respaldado, patrocinado ni autorizado por Rockstar Games, Take-Two Interactive, ningún editor de juegos ni ninguna tienda.
+
+4. Sin código de juego ni elusión
+El software de inicio no contiene código fuente ni código ejecutable de juego tomado de Grand Theft Auto, Red Dead Redemption u otros juegos de Rockstar. A petición del usuario, su integración LuaTools puede descargar paquetes Lua comunitarios y metadatos de manifiesto; no proporciona instalaciones completas del juego ni otorga propiedad del juego ni derechos de acceso. Los usuarios son responsables de utilizar paquetes comunitarios y copias de juegos locales de acuerdo con la ley aplicable y los términos de terceros.
+
+5. Sus copias y acuerdos con terceros
+Usted es responsable de obtener y utilizar copias del juego de conformidad con la ley aplicable y los términos pertinentes del editor, tienda, plataforma y juego. Esto puede incluir instalaciones locales o copias de seguridad en configuraciones de compatibilidad como Steam Deck o macOS cuando sean compatibles, pero este Acuerdo no determina si realizar o utilizar un "volcado" o una copia de seguridad es legal o tiene licencia. El software de inicio no le otorga ningún derecho a copiar, ejecutar, modificar o acceder a un juego o servicio en línea. El software y los servicios de terceros siguen sujetos a sus propias licencias y términos.
+
+6. Restricciones
+No puede utilizar el Software de inicio para eludir una medida de protección técnica; obtener acceso no autorizado; distribuir, alojar o facilitar el acceso a archivos de juegos no autorizados; interferir con servicios en línea o multijugador; violar derechos o términos de terceros; o violar la ley aplicable. No puede eliminar avisos del software de inicio ni tergiversarlo como software oficial de Rockstar o del editor.
+
+7. Propiedad y materiales de terceros
+El licenciante y sus licenciantes conservan todos los derechos sobre el software de inicio, excepto la licencia limitada anterior. Las bibliotecas de terceros se rigen por sus propias licencias, enumeradas en Licencias de terceros. Los nombres de los juegos, logotipos, ilustraciones y otras marcas pertenecen a sus respectivos propietarios. Su inclusión no transfiere propiedad ni implica respaldo.
+
+8. Terminación
+Esta licencia finaliza automáticamente si usted incumple sustancialmente este Acuerdo. Luego debe dejar de usar y eliminar copias del Software de inicio bajo su control. Las secciones que por su naturaleza deberían continuar, incluida la propiedad, las exenciones de responsabilidad y los límites de responsabilidad, sobrevivirán a la terminación.
+
+9. Exención de responsabilidad de garantía y límites de responsabilidad
+En la máxima medida permitida por la ley, el Software de inicio se proporciona "tal cual" y "según esté disponible", sin garantías expresas o implícitas, incluidas la comerciabilidad, la idoneidad para un propósito particular, el título y la no infracción. En la medida máxima permitida por la ley, el Licenciante no es responsable de los daños indirectos, incidentales, especiales, consecuentes, ejemplares o punitivos, ni de la pérdida de datos, ganancias o acceso que surjan del uso del Software de inicio. Nada aquí limita derechos o responsabilidades que no puedan limitarse legalmente.
+
+10. Ley aplicable y contacto
+Las preguntas sobre este Acuerdo pueden enviarse a través de GitHub Issues for the ViceStar project repository. Nada en este Acuerdo limita los derechos obligatorios proporcionados por las leyes que se aplican a usted.
+
+AVISO
+Este documento es un borrador para ViceStar, no es asesoramiento legal ni una garantía contra reclamaciones. Haga que un abogado calificado lo revise antes de distribuirlo. No reemplaza ni modifica ningún juego, plataforma o licencia de tienda.

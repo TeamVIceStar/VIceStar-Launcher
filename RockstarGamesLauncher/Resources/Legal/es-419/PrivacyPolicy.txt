@@ -1,0 +1,42 @@
+ViceStar — POLÍTICA DE PRIVACIDAD
+Fecha de vigencia: 26 de noviembre de 2026
+Operador: ViceStarTeam
+Contacto de privacidad: GitHub Issues for the ViceStar project repository
+
+1. Alcance
+Este aviso describe la información manejada por ViceStar (el "Lanzador"). No cubre Windows, juegos, escaparates, LuaTools, sitios web, servidores de imágenes u otro software y servicios de terceros, que tienen sus propias prácticas de privacidad.
+
+2. Información almacenada localmente
+Configuración e idioma: El Iniciador almacena sus preferencias, incluido el idioma de visualización seleccionado y las rutas de las carpetas del juego/Steam, en un archivo de configuración bajo su perfil de usuario de Windows. Los archivos de idioma se leen desde la carpeta Recursos\Idiomas del Iniciador. La configuración local no se envía al operador del Lanzador.
+
+Imagen de perfil: un PNG de perfil personalizado se almacena localmente en su perfil de usuario de Windows. El iniciador no lo carga.
+
+Descubrimiento de juegos y monitoreo de procesos: los escaneos de juegos inspeccionan las carpetas locales y los registros de instalación de escaparates admitidos. Cuando la opción minimizar mientras se juega está habilitada, el Iniciador verifica los nombres de los procesos locales en busca de juegos compatibles. Estas rutas y comprobaciones de procesos se utilizan localmente y no se envían al operador del Lanzador.
+
+Inicio: si está habilitado, el Iniciador registra su ejecutable en la configuración de inicio del usuario actual de Windows. Puedes desactivar esto en la configuración general.
+
+3. Solicitudes de paquetes e inicio de sesión LuaTools
+Si elige el inicio de sesión en Discord, el Iniciador abre el flujo de autenticación LuaTools en su navegador y recibe la devolución de llamada localmente. LuaTools/Supabase emite tokens de autenticación. El Iniciador almacena el token de sesión cifrado con Windows DPAPI en su perfil de usuario para que pueda actualizar la sesión y autenticar solicitudes posteriores. Al cerrar sesión se elimina la sesión almacenada.
+
+Cuando solicita un paquete Lua, el Iniciador envía el identificador del paquete/juego correspondiente y su token de autenticación al servicio LuaTools. LuaTools procesa la solicitud según sus propias prácticas de privacidad y puede asociarla con su cuenta. ViceStar no calcula ni almacena un contador de uso diario independiente; cualquier límite de uso o recuento restante debe provenir de las respuestas del servidor LuaTools. El Iniciador no envía la ruta de la carpeta Steam seleccionada como parte de la solicitud del paquete.
+
+4. Otras solicitudes de red
+Las tarjetas de noticias pueden cargar imágenes desde los servidores de imágenes de terceros configurados. Esos hosts pueden recibir datos de conexión ordinarios, como su dirección IP, hora de solicitud y encabezados de solicitudes técnicas. Al abrir un enlace externo se envía información al destino según sus propias prácticas. El Lanzador no controla a esos terceros.
+
+5. Retención y elecciones
+La configuración local y la imagen de perfil permanecen en su dispositivo hasta que las cambie o elimine. Puede cambiar el idioma en Configuración > General, eliminar rutas guardadas en la configuración Instalado o SecuroServ y cerrar sesión en LuaTools en la configuración de SecuroServ. La eliminación de los archivos de configuración/sesión locales también elimina las preferencias o los datos de autenticación almacenados localmente, pero no eliminará la información en poder de LuaTools u otros terceros.
+
+6. Niños e información sensible
+El Lanzador no está diseñado para recopilar información personal directamente de niños. Los servicios de paquetes e inicio de sesión de cuenta son proporcionados por LuaTools; revise sus términos y aviso de privacidad antes de utilizarlos.
+
+7. Seguridad y cambios
+El Iniciador utiliza Windows DPAPI para proteger su sesión LuaTools guardada para el usuario actual de Windows. Ningún método de almacenamiento o transmisión es completamente seguro. Este aviso podrá revisarse cuando cambie el comportamiento del Lanzador; la fecha de vigencia identifica la versión mostrada.
+
+8. Contenido relacionado con la independencia y Rockstar
+ViceStar es independiente y no está afiliado, respaldado, patrocinado ni autorizado por Rockstar Games o Take-Two Interactive. El Iniciador no contiene código fuente ni código ejecutable de juegos de Rockstar. No elude DRM, autenticación, controles de acceso ni anti-trampas, y no distribuye archivos completos del juego para obtener acceso no autorizado. Su integración LuaTools puede solicitar paquetes Lua comunitarios y metadatos de manifiesto. Los nombres de los juegos, las ilustraciones, los logotipos y las marcas comerciales siguen siendo propiedad de sus respectivos dueños; su exhibición no implica aprobación.
+
+9. Contacto
+Las preguntas o solicitudes de privacidad se pueden enviar a través de GitHub Issues for the ViceStar project repository. Operador: ViceStarTeam.
+
+AVISO
+Este documento es un borrador para ViceStar, no es asesoramiento legal ni una garantía contra reclamaciones. Haga que un asesor calificado lo revise antes de su distribución, especialmente para las jurisdicciones previstas y los servicios de terceros utilizados por el Lanzador.

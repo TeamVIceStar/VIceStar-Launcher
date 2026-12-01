@@ -1,0 +1,37 @@
+ViceStar – ENDBENUTZER-LIZENZVEREINBARUNG
+Datum des Inkrafttretens: 26. November 2026
+Lizenzgeber: ViceStarTeam
+Kontakt: GitHub Issues for the ViceStar project repository
+
+1. Vereinbarung
+Diese Endbenutzer-Lizenzvereinbarung („Vereinbarung“) regelt die ViceStar-Anwendung und die dazugehörige Dokumentation (die „Launcher-Software“), die von ViceStarTeam („Lizenzgeber“, „wir“, „uns“ oder „unser“) bereitgestellt werden. Durch die Installation oder Nutzung der Launcher-Software stimmen Sie dieser Vereinbarung zu. Wenn Sie damit nicht einverstanden sind, installieren oder verwenden Sie es nicht.
+
+2. Lizenz für die Launcher-Software
+Vorbehaltlich dieser Vereinbarung gewährt Ihnen der Lizenzgeber eine begrenzte, persönliche, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz zur Installation und Nutzung der Launcher-Software für den vorgesehenen Zweck. Diese Lizenz gilt nur für die Launcher-Software. Es gewährt keine Lizenz oder Eigentumsrechte an einem Spiel, einer Spieldatei, einem Konto, einem Dienst, einer Marke oder anderem Material Dritter.
+
+3. Beabsichtigte Funktion und unabhängiger Status
+ViceStar ist ein unabhängiges Frontend, das auf Ihrem Gerät ausgewählte oder erkannte lokale ausführbare Spieldateien finden und starten kann. Es kann auch Community-Lua-Pakete über LuaTools im vom Benutzer ausgewählten Steam-Ordner anfordern und verwalten. Es ist nicht mit Rockstar Games, Take-Two Interactive, einem Spieleherausgeber oder einer Storefront verbunden, wird von diesen nicht unterstützt, gesponsert oder autorisiert.
+
+4. Kein Spielcode oder Umgehung
+Die Launcher-Software enthält keinen Quellcode oder ausführbaren Spielcode, der von Grand Theft Auto, Red Dead Redemption oder anderen Rockstar-Spielen stammt. Auf Wunsch des Benutzers kann die LuaTools-Integration Community-Lua-Pakete und Manifest-Metadaten herunterladen; Es stellt keine vollständigen Spielinstallationen bereit und gewährt keine Eigentums- oder Zugriffsrechte für das Spiel. Benutzer sind dafür verantwortlich, Community-Pakete und lokale Spielkopien gemäß geltendem Recht und den Bestimmungen Dritter zu verwenden.
+
+5. Ihre Kopien und Vereinbarungen mit Dritten
+Sie sind dafür verantwortlich, Spielkopien in Übereinstimmung mit geltendem Recht und den jeweiligen Herausgeber-, Storefront-, Plattform- und Spielbedingungen zu erhalten und zu verwenden. Dies kann lokale Installationen oder Backups in Kompatibilitäts-Setups wie Steam Deck oder macOS umfassen, sofern dies unterstützt wird. Diese Vereinbarung legt jedoch nicht fest, ob das Erstellen oder Verwenden eines „Dumps“ oder Backups rechtmäßig oder lizenziert ist. Die Launcher-Software gibt Ihnen kein Recht, ein Spiel oder einen Online-Dienst zu kopieren, auszuführen, zu ändern oder darauf zuzugreifen. Software und Dienste von Drittanbietern unterliegen weiterhin ihren eigenen Lizenzen und Bedingungen.
+
+6. Einschränkungen
+Sie dürfen die Launcher-Software nicht dazu verwenden, eine technische Schutzmaßnahme zu umgehen; sich unbefugten Zugang verschaffen; Verteilen, Hosten oder Ermöglichen des Zugriffs auf nicht autorisierte Spieldateien; Online- oder Multiplayer-Dienste stören; gegen Rechte oder Bedingungen Dritter verstoßen; oder gegen geltendes Recht verstoßen. Es ist Ihnen nicht gestattet, Hinweise aus der Launcher-Software zu entfernen oder diese fälschlicherweise als offizielle Software von Rockstar oder Herausgebern darzustellen.
+
+7. Eigentum und Materialien Dritter
+Der Lizenzgeber und seine Lizenzgeber behalten alle Rechte an der Launcher-Software mit Ausnahme der oben genannten eingeschränkten Lizenz. Bibliotheken von Drittanbietern unterliegen ihren eigenen Lizenzen, die unter „Lizenzen von Drittanbietern“ aufgeführt sind. Spielnamen, Logos, Grafiken und andere Marken gehören ihren jeweiligen Eigentümern. Ihre Aufnahme bedeutet weder eine Eigentumsübertragung noch eine Billigung.
+
+8. Kündigung
+Diese Lizenz endet automatisch, wenn Sie erheblich gegen diese Vereinbarung verstoßen. Sie müssen dann die Nutzung einstellen und Kopien der Launcher-Software unter Ihrer Kontrolle löschen. Abschnitte, die ihrer Natur nach fortbestehen sollten, einschließlich Eigentum, Haftungsausschlüsse und Haftungsbeschränkungen, bleiben auch nach der Kündigung bestehen.
+
+9. Gewährleistungsausschluss und Haftungsbeschränkungen
+Soweit gesetzlich zulässig, wird die Launcher-Software „wie sie ist“ und „wie verfügbar“ bereitgestellt, ohne ausdrückliche oder stillschweigende Garantien, einschließlich Marktgängigkeit, Eignung für einen bestimmten Zweck, Titel und Nichtverletzung. Soweit gesetzlich zulässig, haftet der Lizenzgeber nicht für indirekte, zufällige, besondere, Folge-, exemplarische oder Strafschäden oder für Daten-, Gewinn- oder Zugriffsverluste, die sich aus der Nutzung der Launcher-Software ergeben. Hierin werden keine Rechte oder Haftungen eingeschränkt, die nicht gesetzlich eingeschränkt werden können.
+
+10. Anwendbares Recht und Kontakt
+Fragen zu dieser Vereinbarung können über GitHub Issues for the ViceStar project repository gesendet werden. Nichts in dieser Vereinbarung schränkt die zwingenden Rechte ein, die in den für Sie geltenden Gesetzen vorgesehen sind.
+
+HINWEIS
+Dieses Dokument ist ein Entwurf für ViceStar, keine Rechtsberatung und keine Garantie gegen Ansprüche. Lassen Sie es vor der Verteilung von einem qualifizierten Berater überprüfen. Es ersetzt oder verändert keine Spiel-, Plattform- oder Storefront-Lizenz.

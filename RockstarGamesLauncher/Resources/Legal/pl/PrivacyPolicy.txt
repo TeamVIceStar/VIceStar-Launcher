@@ -1,0 +1,42 @@
+ViceStar — POLITYKA PRYWATNOŚCI
+Data wejścia w życie: 26 listopada 2026 r
+Operator: ViceStarTeam
+Kontakt w sprawie prywatności: GitHub Issues for the ViceStar project repository
+
+1. Zakres
+Niniejsza uwaga opisuje informacje obsługiwane przez ViceStar („Launcher”). Nie obejmuje systemu Windows, gier, witryn sklepowych, LuaTools, witryn internetowych, hostów obrazów ani innego oprogramowania i usług stron trzecich, które mają własne praktyki dotyczące prywatności.
+
+2. Informacje przechowywane lokalnie
+Ustawienia i język: Program uruchamiający przechowuje Twoje preferencje, w tym wybrany język wyświetlania i ścieżki do folderów gier/Steam, w pliku konfiguracyjnym w profilu użytkownika systemu Windows. Pliki językowe są odczytywane z folderu Resources\Languages ​​programu uruchamiającego. Ustawienia lokalne nie są wysyłane do operatora Launchera.
+
+Zdjęcie profilowe: Niestandardowy profil PNG jest przechowywany lokalnie w profilu użytkownika systemu Windows. Nie jest przesyłany przez Launcher.
+
+Wykrywanie gier i monitorowanie procesów: skanowanie gier sprawdza foldery lokalne i obsługiwane zapisy instalacji w sklepie. Gdy włączona jest opcja minimalizacji podczas gry, program uruchamiający sprawdza lokalne nazwy procesów pod kątem obsługiwanych gier. Te ścieżki i kontrole procesów są używane lokalnie i nie są wysyłane do operatora Launchera.
+
+Uruchamianie: Jeśli ta opcja jest włączona, program uruchamiający rejestruje swój plik wykonywalny w ustawieniach uruchamiania bieżącego użytkownika systemu Windows. Możesz to wyłączyć w Ustawieniach ogólnych.
+
+3. LuaTools żądania logowania i pakietu
+Jeśli wybierzesz opcję logowania się na Discord, Launcher otworzy proces uwierzytelniania LuaTools w Twojej przeglądarce i lokalnie odbierze wywołanie zwrotne. LuaTools/Supabase wystawia tokeny uwierzytelniające. Program uruchamiający przechowuje token sesji zaszyfrowany za pomocą Windows DPAPI w Twoim profilu użytkownika, dzięki czemu może odświeżyć sesję i uwierzytelnić późniejsze żądania. Wylogowanie powoduje usunięcie zapisanej sesji.
+
+Kiedy zamawiasz pakiet Lua, Launcher wysyła odpowiedni identyfikator pakietu/gry i Twój token uwierzytelniający do usługi LuaTools. LuaTools przetwarza żądanie zgodnie z własnymi praktykami dotyczącymi prywatności i może powiązać je z Twoim kontem. ViceStar nie oblicza ani nie przechowuje niezależnego licznika dziennego użytkowania; wszelkie limity wykorzystania lub pozostała liczba muszą pochodzić z odpowiedzi serwera LuaTools. Program uruchamiający nie wysyła wybranej ścieżki folderu Steam w ramach żądania pakietu.
+
+4. Inne żądania sieciowe
+Karty wiadomości mogą ładować obrazy ze skonfigurowanych zewnętrznych hostów obrazów. Hosty te mogą otrzymywać zwykłe dane dotyczące połączenia, takie jak adres IP, czas żądania i nagłówki żądań technicznych. Otwarcie linku zewnętrznego powoduje przesłanie informacji do miejsca docelowego zgodnie z własnymi praktykami. Launcher nie kontroluje tych stron trzecich.
+
+5. Retencja i wybory
+Ustawienia lokalne i zdjęcie profilowe pozostają na Twoim urządzeniu, dopóki ich nie zmienisz lub nie usuniesz. Możesz zmienić język w Ustawienia > Ogólne, usunąć zapisane ścieżki w ustawieniach Zainstalowane lub SecuroServ i wylogować się z LuaTools w ustawieniach SecuroServ. Usunięcie plików ustawień lokalnych/sesji powoduje również usunięcie lokalnie przechowywanych preferencji lub danych uwierzytelniających, ale nie powoduje usunięcia informacji przechowywanych przez LuaTools ani inne strony trzecie.
+
+6. Dzieci i informacje wrażliwe
+Launcher nie jest przeznaczony do zbierania danych osobowych bezpośrednio od dzieci. Logowanie do konta i usługi pakietowe są świadczone przez LuaTools; przed skorzystaniem z nich zapoznaj się z warunkami i polityką prywatności.
+
+7. Bezpieczeństwo i zmiany
+Program uruchamiający używa systemu Windows DPAPI do ochrony zapisanej sesji LuaTools dla bieżącego użytkownika systemu Windows. Żadna metoda przechowywania ani przesyłania nie jest całkowicie bezpieczna. Niniejsza informacja może zostać zmieniona, gdy zmieni się zachowanie Launchera; data wejścia w życie określa przedstawioną wersję.
+
+8. Treści związane z niezależnością i Rockstarem
+ViceStar jest niezależny i nie jest powiązany, wspierany, sponsorowany ani autoryzowany przez Rockstar Games lub Take-Two Interactive. Program uruchamiający nie zawiera kodu źródłowego ani kodu wykonywalnego gier Rockstar. Nie omija DRM, uwierzytelniania, kontroli dostępu ani zapobiegania oszustwom i nie rozpowszechnia kompletnych plików gier w celu uzyskania nieautoryzowanego dostępu. Jego integracja LuaTools może żądać pakietów Lua społeczności i manifestować metadane. Nazwy gier, grafika, logo i znaki towarowe pozostają własnością odpowiednich właścicieli; ich pokazanie nie oznacza zgody.
+
+9. Kontakt
+Pytania lub prośby dotyczące prywatności można przesyłać za pośrednictwem GitHub Issues for the ViceStar project repository. Operator: ViceStarTeam.
+
+UWAGA
+Niniejszy dokument stanowi projekt ViceStar, a nie poradę prawną i nie stanowi gwarancji przed roszczeniami. Poproś wykwalifikowanego prawnika o sprawdzenie go przed dystrybucją, zwłaszcza pod kątem zamierzonych jurysdykcji i usług stron trzecich używanych przez Launcher.

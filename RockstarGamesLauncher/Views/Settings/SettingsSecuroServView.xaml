@@ -1,0 +1,345 @@
+<Page
+    x:Class="RockstarGamesLauncher.Views.Settings.SettingsSecuroServView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="#131518">
+    <Page.Resources>
+        <Style x:Key="SecuroServScrollBar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbFill" Margin="2,0" Background="White" CornerRadius="4" />
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ThumbFill" Property="Background" Value="{StaticResource RockstarYellow}" />
+                                                </Trigger>
+                                                <Trigger Property="IsDragging" Value="True">
+                                                    <Setter TargetName="ThumbFill" Property="Background" Value="{StaticResource RockstarYellow}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecuroServActionButton" TargetType="Button">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="#171A1E" />
+            <Setter Property="BorderBrush" Value="#373A3F" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#BFC1C4" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="IconBg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="IconBg" Property="BorderBrush" Value="#FFAB00" />
+                                <Setter Property="Foreground" Value="#FFAB00" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="IconBg" Property="Background" Value="#282B2F" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="IconBg" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecuroServApiKeyBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="#131518" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="BorderBrush" Value="#373A3F" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="InputBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="13,0,8,0"
+                                          VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="InputBorder" Property="BorderBrush" Value="#666A70" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="InputBorder" Property="BorderBrush" Value="{StaticResource RockstarYellow}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="InputBorder" Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecuroServApiLink" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource RockstarYellow}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Opacity" Value="0.75" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecuroServInlineLink" TargetType="Hyperlink">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextDecorations" Value="{x:Null}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource RockstarYellow}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <ControlTemplate x:Key="SecuroServDangerButton" TargetType="Button">
+            <Border x:Name="DangerBg" Background="#B3261E" CornerRadius="20" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DangerBg" Property="Background" Value="#D83A32" /></Trigger>
+                <Trigger Property="IsPressed" Value="True"><Setter TargetName="DangerBg" Property="Background" Value="#8E1D17" /></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="DangerBg" Property="Opacity" Value="0.45" /></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="135" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="1" Width="750" Margin="0,-22,0,0" Padding="50,0,10,0" HorizontalAlignment="Left">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer.Resources>
+                    <Style BasedOn="{StaticResource SecuroServScrollBar}" TargetType="ScrollBar" />
+                </ScrollViewer.Resources>
+                <StackPanel Margin="0,0,50,32">
+                    <TextBlock FontSize="22" Text="SecuroServ" />
+
+                    <Grid Margin="0,10,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Column="0"
+                            Margin="0,0,14,0"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Opacity="0.65"
+                            Text="Choose your Steam installation folder for SecuroServ configuration."
+                            TextWrapping="Wrap" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Style="{StaticResource SecuroServActionButton}" Click="RefreshLibrary_Click" AutomationProperties.Name="Refresh ViceStar library">&#xE72C;</Button>
+                            <Button Style="{StaticResource SecuroServActionButton}" Click="BlockUpdates_Click" AutomationProperties.Name="Block updates for all ViceStar games">&#xE74A;</Button>
+                            <Button Margin="0" Style="{StaticResource SecuroServActionButton}" Click="RepairAll_Click" AutomationProperties.Name="Repair all ViceStar game manifests">&#xE90F;</Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Border Padding="0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                <TextBlock FontSize="16" Text="Steam install folder" />
+                                <TextBlock x:Name="SteamFolderText" Margin="0,6,0,0" FontSize="13" Opacity="0.65" Text="Not selected" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, ElementName=SteamFolderText}" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Click="SelectSteamFolder_Click" Style="{StaticResource RoundedButton}">SELECT FOLDER</Button>
+                        </Grid>
+                    </Border>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Border Padding="0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="290" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                <Button Style="{StaticResource SecuroServApiLink}" Click="OpenHubcap_Click">
+                                    <TextBlock FontSize="16" Text="Hubcap API" />
+                                </Button>
+                                <TextBlock x:Name="HubcapLinkText" Margin="0,6,0,0" FontSize="13" Opacity="0.65" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                <PasswordBox x:Name="HubcapApiKeyTextBox" Style="{StaticResource SecuroServApiKeyBox}"
+                                         PasswordChar="●" PasswordChanged="HubcapApiKeyTextBox_PasswordChanged"
+                                         GotKeyboardFocus="HubcapApiKeyTextBox_FocusChanged"
+                                         LostKeyboardFocus="HubcapApiKeyTextBox_FocusChanged" />
+                                <TextBlock x:Name="HubcapApiKeyPlaceholder" Margin="13,0,8,0" VerticalAlignment="Center"
+                                           Foreground="#777B80" FontSize="15" IsHitTestVisible="False"
+                                           Text="Hubcap API Key..." />
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Border Padding="0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="290" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                <Button Style="{StaticResource SecuroServApiLink}" Click="OpenRyuu_Click">
+                                    <TextBlock FontSize="16" Text="Ryuu API" />
+                                </Button>
+                                <TextBlock x:Name="RyuuLinkText" Margin="0,6,0,0" FontSize="13" Opacity="0.65" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                <PasswordBox x:Name="RyuuApiKeyTextBox" Style="{StaticResource SecuroServApiKeyBox}"
+                                         PasswordChar="●" PasswordChanged="RyuuApiKeyTextBox_PasswordChanged"
+                                         GotKeyboardFocus="RyuuApiKeyTextBox_FocusChanged"
+                                         LostKeyboardFocus="RyuuApiKeyTextBox_FocusChanged" />
+                                <TextBlock x:Name="RyuuApiKeyPlaceholder" Margin="13,0,8,0" VerticalAlignment="Center"
+                                           Foreground="#777B80" FontSize="15" IsHitTestVisible="False"
+                                           Text="Ryuu API Key..." />
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Border Padding="0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="290" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                <TextBlock FontSize="16" Text="DepotBox API" />
+                                <TextBlock x:Name="DepotboxLinkText" Margin="0,6,0,0" FontSize="13" Opacity="0.65" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                <PasswordBox x:Name="DepotboxApiKeyTextBox" Style="{StaticResource SecuroServApiKeyBox}"
+                                         PasswordChar="●" PasswordChanged="DepotboxApiKeyTextBox_PasswordChanged"
+                                         GotKeyboardFocus="DepotboxApiKeyTextBox_FocusChanged"
+                                         LostKeyboardFocus="DepotboxApiKeyTextBox_FocusChanged" />
+                                <TextBlock x:Name="DepotboxApiKeyPlaceholder" Margin="13,0,8,0" VerticalAlignment="Center"
+                                           Foreground="#777B80" FontSize="15" IsHitTestVisible="False"
+                                           Text="DepotBox API Key..." />
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Border Padding="0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                <TextBlock FontSize="16" Text="SecuroServ Discord OAuth" />
+                                <TextBlock x:Name="AuthStatusText" Margin="0,6,0,0" FontSize="13" Opacity="0.65"
+                                           ToolTip="LuaTools does not currently publish a usage-status endpoint."
+                                           Text="Not currently logged in. Log in to your SecuroServ account to download from its available manifest sources."
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button x:Name="AuthButton" Grid.Column="1" MinWidth="112" Click="AuthButton_Click" Style="{StaticResource RoundedButton}" />
+                        </Grid>
+                    </Border>
+
+                    <Border Height="0.25" Background="White" Opacity="0.4" />
+                    <Grid Margin="0,18,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Text="ViceStar library" />
+                            <TextBlock x:Name="LibraryStatusText" Margin="0,5,0,0" FontSize="12" Opacity="0.62" Text="Scanning the selected Steam folder…" />
+                        </StackPanel>
+                        <TextBlock x:Name="RepairStatusText" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="#B8B8B8" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <ItemsControl x:Name="ManagedGamesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <Border Padding="0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                                    <TextBlock FontSize="14" Foreground="White" Text="{Binding Name}" TextWrapping="Wrap" />
+                                                    <TextBlock Margin="0,4,0,0" FontSize="12" Opacity="0.55" Text="{Binding AppId, StringFormat='App {0}'}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
+                                                    <Button Margin="0,0,8,0" Style="{StaticResource SecuroServActionButton}"
+                                                            Click="ManifestSettings_Click" Tag="{Binding AppId}"
+                                                            AutomationProperties.Name="Open manifest settings" FontSize="13">&#xE90F;</Button>
+                                                    <Button Padding="18,8" VerticalAlignment="Center"
+                                                            Click="RemoveManagedGame_Click" Tag="{Binding AppId}"
+                                                            Foreground="White" FontSize="11" FontWeight="Bold" BorderThickness="0"
+                                                            Template="{StaticResource SecuroServDangerButton}">UNINSTALL</Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <Border Height="0.25" Background="White" Opacity="0.28" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock x:Name="ActionStatus" Margin="0,8,0,0" FontSize="12" Foreground="#B8B8B8" Visibility="Collapsed" TextWrapping="Wrap" />
+
+                    <Border Height="0.25" Margin="0,14,0,0" Background="White" Opacity="0.4" />
+                    <TextBlock Margin="0,18,0,12" FontSize="14" Opacity="0.65" Text="Remove all ViceStar-managed Lua packages from the selected Steam folder." TextWrapping="Wrap" />
+                    <Button Width="230" HorizontalAlignment="Left" Click="Uninstall_Click" Cursor="Hand" Foreground="White" FontWeight="Bold" Padding="24,12" BorderThickness="0" Content="UNINSTALL SECUROSERV" Template="{StaticResource SecuroServDangerButton}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

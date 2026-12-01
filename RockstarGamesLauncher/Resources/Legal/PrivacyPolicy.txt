@@ -1,0 +1,42 @@
+ViceStar — PRIVACY POLICY
+Effective date: November 26, 2026
+Operator: ViceStarTeam
+Privacy contact: GitHub Issues for the ViceStar project repository
+
+1. Scope
+This notice describes information handled by ViceStar (the “Launcher”). It does not cover Windows, games, storefronts, LuaTools, websites, image hosts, or other third-party software and services, which have their own privacy practices.
+
+2. Information stored locally
+Settings and language: The Launcher stores your preferences, including your selected display language and game/Steam folder paths, in a configuration file under your Windows user profile. Language files are read from the Launcher’s Resources\Languages folder. Local settings are not sent to the Launcher operator.
+
+Profile picture: A custom profile PNG is stored locally under your Windows user profile. It is not uploaded by the Launcher.
+
+Game discovery and process monitoring: Game scans inspect local folders and supported storefront installation records. When the minimize-while-playing option is enabled, the Launcher checks local process names for supported games. These paths and process checks are used locally and are not sent to the Launcher operator.
+
+Startup: If enabled, the Launcher registers its executable in the current Windows user’s startup settings. You can turn this off in General settings.
+
+3. LuaTools sign-in and package requests
+If you choose Discord sign-in, the Launcher opens the LuaTools authentication flow in your browser and receives the callback locally. LuaTools/Supabase issues authentication tokens. The Launcher stores the session token encrypted with Windows DPAPI in your user profile so it can refresh the session and authenticate later requests. Signing out removes the stored session.
+
+When you request a Lua package, the Launcher sends the relevant package/game identifier and your authentication token to the LuaTools service. LuaTools processes the request under its own privacy practices and may associate it with your account. ViceStar does not calculate or store an independent daily usage counter; any usage limit or remaining count must come from LuaTools’ server responses. The Launcher does not send your selected Steam folder path as part of the package request.
+
+4. Other network requests
+News cards may load images from the configured third-party image hosts. Those hosts can receive ordinary connection data such as your IP address, request time, and technical request headers. Opening an external link sends information to the destination according to its own practices. The Launcher does not control those third parties.
+
+5. Retention and choices
+Local settings and the profile image remain on your device until you change or delete them. You can change the language in Settings > General, remove saved paths in Installed or SecuroServ settings, and sign out of LuaTools in SecuroServ settings. Deleting the local settings/session files also removes locally stored preferences or authentication data, but will not delete information held by LuaTools or other third parties.
+
+6. Children and sensitive information
+The Launcher is not designed to collect personal information directly from children. Account sign-in and package services are provided by LuaTools; review its terms and privacy notice before using them.
+
+7. Security and changes
+The Launcher uses Windows DPAPI to protect its saved LuaTools session for the current Windows user. No storage or transmission method is completely secure. This notice may be revised when the Launcher’s behavior changes; the effective date identifies the version shown.
+
+8. Independence and Rockstar-related content
+ViceStar is independent and is not affiliated with, endorsed by, sponsored by, or authorized by Rockstar Games or Take-Two Interactive. The Launcher contains no source code or game executable code from Rockstar games. It does not bypass DRM, authentication, access controls, or anti-cheat, and does not distribute complete game files to obtain unauthorized access. Its LuaTools integration can request community Lua packages and manifest metadata. Game names, artwork, logos, and trademarks remain the property of their respective owners; their display does not imply approval.
+
+9. Contact
+Privacy questions or requests may be sent through GitHub Issues for the ViceStar project repository. Operator: ViceStarTeam.
+
+NOTICE
+This document is a draft for ViceStar, not legal advice and not a guarantee against claims. Have qualified counsel review it before distribution, especially for the intended jurisdictions and third-party services used by the Launcher.

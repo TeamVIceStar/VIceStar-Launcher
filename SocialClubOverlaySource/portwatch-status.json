@@ -1,0 +1,13 @@
+{
+  "source": "PortWatch VI",
+  "updated": "2026-11-27T22:08:55.566Z",
+  "disclaimer": "PortWatch community reporting; not confirmed by Rockstar or independently verified.",
+  "amd": { "status": "Tracker says its former top AMD listing was removed from GitHub." },
+  "nvidia": { "status": "PortWatch lists a 90% public-race leader." },
+  "exeRelease": "Tracker reports 2026-11-23; independently unconfirmed.",
+  "builds": [
+    "Tracker uses a milestone model: executable, first frame, menu, world, playable.",
+    "After playable it scores story, rendering, performance and stability.",
+    "Repository documents a scout refresh every three hours."
+  ]
+}
