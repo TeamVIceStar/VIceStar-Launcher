@@ -8,7 +8,11 @@
 [ViceStar Launcher preview]
 
 
-https://github.com/user-attachments/assets/28d3d646-7ba7-4d70-b853-6e35c4b9036e
+
+
+https://github.com/user-attachments/assets/1fcf0471-83cf-401e-ad7a-85bdfcb794ee
+
+
 
 
 
